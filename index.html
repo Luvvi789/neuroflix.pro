@@ -4910,7 +4910,34 @@
   </div>
 
 
-<div class="nf2-herospace" style="height:96px"></div>
+<style>
+.nf2-promo{padding:150px 20px 0;margin-bottom:-70px;display:flex;justify-content:center;position:relative;z-index:2}
+.nf2-promo-box{position:relative;width:100%;max-width:900px;aspect-ratio:16/9;border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,.18);background:#07041a;box-shadow:0 30px 100px -30px rgba(150,120,255,.85)}
+.nf2-promo-box video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.nf2-snd{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:14px;border:0;border-radius:999px;padding:10px 26px 10px 10px;background:#fff;color:#120a33;font:700 19px/1 "Inter V",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer;white-space:nowrap;box-shadow:0 18px 50px -12px rgba(10,5,40,.85),0 0 0 8px rgba(255,255,255,.18);transition:transform .2s ease,box-shadow .2s ease}
+.nf2-snd:hover{transform:translate(-50%,-50%) scale(1.05);box-shadow:0 18px 50px -12px rgba(10,5,40,.85),0 0 0 12px rgba(255,255,255,.22)}
+.nf2-snd:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.nf2-snd i{flex:none;width:56px;height:56px;border-radius:50%;background:linear-gradient(180deg,#7c5cff,#5b3df0);display:grid;place-items:center}
+.nf2-snd i:after{content:"";margin-left:5px;border-style:solid;border-width:11px 0 11px 18px;border-color:transparent transparent transparent #fff}
+.nf2-mute{position:absolute;right:14px;bottom:14px;display:none;align-items:center;gap:8px;border:0;border-radius:999px;padding:9px 14px 9px 11px;background:rgba(255,255,255,.92);color:#120a33;font:600 13.5px/1 "Inter V",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer}
+.nf2-mute:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.nf2-promo-box.sonando .nf2-snd{display:none}.nf2-promo-box.sonando .nf2-mute{display:inline-flex}
+@media(max-width:600px){.nf2-promo{padding:124px 16px 0;margin-bottom:-90px}.nf2-promo-box{border-radius:14px}.nf2-snd{font-size:15px;gap:10px;padding:7px 18px 7px 7px}.nf2-snd i{width:42px;height:42px}.nf2-snd i:after{border-width:8px 0 8px 13px;margin-left:4px}}
+</style>
+<div class="nf2-promo">
+  <div class="nf2-promo-box" id="nf2-promo-box">
+    <video id="nf2-promo-v" src="/files/promo.mp4" poster="/files/promo.webp" autoplay muted loop playsinline preload="metadata" aria-label="Video de presentación de NeuroFlix"></video>
+    <button class="nf2-snd" type="button" id="nf2-snd"><i aria-hidden="true"></i><span>Activar sonido</span></button>
+    <button class="nf2-mute" type="button" id="nf2-mute"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Silenciar</button>
+  </div>
+</div>
+<script>
+(function(){var v=document.getElementById('nf2-promo-v'),box=document.getElementById('nf2-promo-box'),b=document.getElementById('nf2-snd'),m=document.getElementById('nf2-mute');if(!v||!b)return;
+b.addEventListener('click',function(){v.muted=false;v.currentTime=0;var p=v.play();if(p&&p.catch)p.catch(function(){});box.classList.add('sonando');m.focus();});
+m.addEventListener('click',function(){v.muted=true;box.classList.remove('sonando');b.focus();});
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause();}})();
+</script>
+
 <section class="hero">
     <div class="hero-content"><a href="#" class="hero-badge">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
