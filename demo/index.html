@@ -5310,10 +5310,10 @@
 
 /* Tira de ejemplos */
 .nf2-strip{display:flex;gap:12px;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-.nf2-track{display:flex;gap:12px;flex:none;animation:nf2-marquee 46s linear infinite}
+.nf2-track{display:flex;gap:12px;flex:none;animation:nf2-marquee 80s linear infinite}
 .nf2-strip:hover .nf2-track{animation-play-state:paused}
-.nf2-shot{flex:none;width:200px;aspect-ratio:9/16;border-radius:16px;border:1px solid var(--line);background:var(--art);position:relative;overflow:hidden}
-.nf2-shot.w{width:356px;aspect-ratio:16/9;align-self:center}
+.nf2-shot{flex:none;height:340px;width:auto;aspect-ratio:var(--ar,9/16);border-radius:16px;border:1px solid var(--line);background:var(--art);position:relative;overflow:hidden}
+.nf2-shot.w{--ar:16/9}
 .nf2-shot span{position:absolute;left:10px;bottom:10px;font-size:11px;font-weight:600;color:var(--txt);background:rgba(3,0,20,.62);border-radius:999px;padding:4px 9px;backdrop-filter:blur(6px)}
 @keyframes nf2-marquee{to{transform:translateX(calc(-100% - 12px))}}
 
@@ -5372,7 +5372,7 @@
   .nf2-t-m{grid-column:span 12;min-height:220px}
   .nf2-inrow{flex-direction:column;align-items:stretch}
   .nf2-amount strong{font-size:54px}
-  .nf2-shot{width:150px}.nf2-shot.w{width:250px}
+  .nf2-shot{height:250px}
 }
 @media(prefers-reduced-motion:reduce){.nf2-track{animation:none}.nf2-tile{transition:none}}
 
@@ -5606,15 +5606,15 @@
   <section class="nf2-sec" id="ejemplos">
     <div class="nf2-wrap">
       <div class="nf2-headrow">
-        <div><div class="nf2-eyebrow">Ideas listas para usar</div><h2 class="nf2-h2">Toca una y créala tú</h2><p class="nf2-sub" style="margin-top:10px">Cada ejemplo trae su prompt. Cópialo, cámbialo a tu gusto y genéralo en tu Studio.</p></div>
+        <div><div class="nf2-eyebrow">Ideas listas para usar</div><h2 class="nf2-h2">Toca una y créala tú</h2><p class="nf2-sub" style="margin-top:10px">Toca cualquiera para verla en grande. Las imágenes traen su prompt: cópialo, cámbialo a tu gusto y genéralo en tu Studio.</p></div>
       </div>
     </div>
     <div class="nf2-strip" aria-label="Ejemplos de creaciones">
       <div class="nf2-track">
-        <div class="nf2-shot a1"><span>Video</span></div><div class="nf2-shot w a2"><span>Imagen</span></div><div class="nf2-shot a3"><span>Video</span></div><div class="nf2-shot a4"><span>Imagen</span></div><div class="nf2-shot w a6"><span>Video</span></div><div class="nf2-shot a5"><span>Música</span></div><div class="nf2-shot a7"><span>Video</span></div>
+        <div class="nf2-shot"><span>Video</span></div><div class="nf2-shot"><span>Imagen</span></div><div class="nf2-shot w"><span>Video</span></div><div class="nf2-shot"><span>Imagen</span></div><div class="nf2-shot"><span>Video</span></div><div class="nf2-shot"><span>Imagen</span></div><div class="nf2-shot"><span>Imagen</span></div><div class="nf2-shot w"><span>Video</span></div><div class="nf2-shot"><span>Imagen</span></div><div class="nf2-shot"><span>Video</span></div><div class="nf2-shot"><span>Imagen</span></div><div class="nf2-shot"><span>Imagen</span></div>
       </div>
       <div class="nf2-track" aria-hidden="true">
-        <div class="nf2-shot a1"><span>Video</span></div><div class="nf2-shot w a2"><span>Imagen</span></div><div class="nf2-shot a3"><span>Video</span></div><div class="nf2-shot a4"><span>Imagen</span></div><div class="nf2-shot w a6"><span>Video</span></div><div class="nf2-shot a5"><span>Música</span></div><div class="nf2-shot a7"><span>Video</span></div>
+        <div class="nf2-shot"><span>Video</span></div><div class="nf2-shot"><span>Imagen</span></div><div class="nf2-shot w"><span>Video</span></div><div class="nf2-shot"><span>Imagen</span></div><div class="nf2-shot"><span>Video</span></div><div class="nf2-shot"><span>Imagen</span></div><div class="nf2-shot"><span>Imagen</span></div><div class="nf2-shot w"><span>Video</span></div><div class="nf2-shot"><span>Imagen</span></div><div class="nf2-shot"><span>Video</span></div><div class="nf2-shot"><span>Imagen</span></div><div class="nf2-shot"><span>Imagen</span></div>
       </div>
     </div>
   </section>
@@ -5762,6 +5762,8 @@ tabs.forEach(function(t){t.addEventListener('click',function(){tabs.forEach(func
 .nfv-ctas{margin-top:auto;display:grid;gap:8px}
 .nfv-cta2{display:block;text-align:center;color:#e2dcf5;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px;padding:6px}
 .nfv-cta2:hover{color:#fff}
+.nfv-nota[hidden],.nfv-box[hidden]{display:none}
+.nfv-nota{margin:0;font-size:15px;line-height:1.55;color:#e2dcf5}
 .nfv-hint{margin:0;min-height:18px;text-align:center;font-size:13px;color:#c9f2d9}
 .nfv-cta{width:100%;border:0;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15.5px;color:#120a33;background:#fff;border-radius:14px;padding:15px 18px;text-decoration:none}
 .nfv-cta:hover{background:#efe9ff}
@@ -5781,7 +5783,8 @@ tabs.forEach(function(t){t.addEventListener('click',function(){tabs.forEach(func
         <div class="nfv-who"><img src="/files/logo1.png" alt=""><div><b id="nfv-t">Ejemplo</b><span>Creado en NeuroFlix</span></div></div>
         <button class="nfv-x" type="button" id="nfv-x" aria-label="Cerrar">✕</button>
       </div>
-      <div class="nfv-box">
+      <p class="nfv-nota" id="nfv-nota" hidden></p>
+      <div class="nfv-box" id="nfv-pbox">
         <div class="nfv-lbl"><span>Prompt</span><button class="nfv-copy" type="button" id="nfv-copy">Copiar</button></div>
         <div class="nfv-refs" id="nfv-refs" hidden></div>
         <p class="nfv-prompt" id="nfv-prompt"></p>
@@ -5803,13 +5806,167 @@ tabs.forEach(function(t){t.addEventListener('click',function(){tabs.forEach(func
 /* Ejemplos de la galería. Para cada uno: archivo (video .mp4 o imagen), prompt y detalles.
    Mientras no haya archivo, se muestra el color de muestra de la tarjeta. */
 window.NF_EJEMPLOS = [
-  { titulo:'Zorro en la nieve', tipo:'Video', src:'', poster:'', refs:[], prompt:'Un zorro rojo corriendo por un bosque nevado al amanecer, cámara lenta, luz dorada entre los árboles, copos de nieve flotando, estilo documental de naturaleza.', detalles:{ 'Tipo':'Texto a video', 'Formato':'9:16 vertical', 'Calidad':'1080p', 'Duración':'8 s' } },
-  { titulo:'Perfume sobre mármol', tipo:'Imagen', src:'', poster:'', refs:[], prompt:'Foto de producto: frasco de perfume de vidrio sobre mármol blanco, salpicaduras de agua congeladas en el aire, luz suave de estudio, fondo lila degradado.', detalles:{ 'Tipo':'Imagen', 'Formato':'16:9 horizontal', 'Calidad':'Alta resolución' } },
-  { titulo:'Dragón bebé', tipo:'Video', src:'', poster:'', refs:[], prompt:'Animación 3D estilo película infantil: un dragoncito bebé de pelaje lila y ojos enormes estornuda chispas de colores y se sorprende, fondo de bosque mágico.', detalles:{ 'Tipo':'Texto a video', 'Formato':'9:16 vertical', 'Calidad':'1080p', 'Duración':'8 s' } },
-  { titulo:'Hamburguesa en el aire', tipo:'Imagen', src:'', poster:'', refs:[], prompt:'Hamburguesa gourmet armándose en el aire, ingredientes separados flotando, fondo naranja liso, fotografía publicitaria.', detalles:{ 'Tipo':'Imagen', 'Formato':'9:16 vertical', 'Calidad':'Alta resolución' } },
-  { titulo:'Calle de neón', tipo:'Video', src:'', poster:'', refs:[], prompt:'Modelo caminando por una calle de Tokio de noche con letreros de neón reflejados en el piso mojado, lluvia fina, cámara siguiéndola de frente.', detalles:{ 'Tipo':'Texto a video', 'Formato':'16:9 horizontal', 'Calidad':'1080p', 'Duración':'8 s' } },
-  { titulo:'Cumbia de playa', tipo:'Música', src:'', poster:'', refs:[], prompt:'Cumbia alegre con letra sobre un viaje a la playa con amigos, voz femenina, acordeón y güiro.', detalles:{ 'Tipo':'Canción con letra', 'Estilo':'Cumbia' } },
-  { titulo:'Guerrera al atardecer', tipo:'Video', src:'', poster:'', refs:[], prompt:'Guerrera de armadura plateada de pie sobre un acantilado, capa roja al viento, atardecer épico, cámara girando lentamente a su alrededor.', detalles:{ 'Tipo':'Texto a video', 'Formato':'9:16 vertical', 'Calidad':'1080p', 'Duración':'8 s' } }
+ {
+  "titulo": "Anuncio estilo UGC",
+  "tipo": "Video",
+  "src": "/files/ej/v1.mp4",
+  "thumb": "/files/ej/v1.webp",
+  "ar": "3/4",
+  "prompt": "",
+  "nota": "Una creadora presenta un producto como en un video de TikTok, sin cámaras ni actores.",
+  "detalles": {
+   "Tipo": "Video con IA",
+   "Formato": "3:4 vertical",
+   "Duración": "15 s"
+  }
+ },
+ {
+  "titulo": "Billboard 3D en Shibuya",
+  "tipo": "Imagen",
+  "src": "/files/ej/e5.webp",
+  "thumb": "/files/ej/e5-s.webp",
+  "ar": "3/4",
+  "prompt": "Cinematic urban photograph, contemporary Tokyo street photography aesthetic, hyperreal 3D billboard phenomenon captured during magic hour. Iconic Shibuya Scramble Crossing scene at blue hour (early evening twilight, sun just set), sky deep saturated cobalt blue transitioning to violet near the horizon, all city lights fully illuminated.\n\nHero subject (massive scale): an enormous photorealistic 3D billboard installation on a curved LED screen wrapping the corner of a high-rise building, depicting a young Japanese woman's upper body at skyscraper scale. She has sleek vivid electric-blue hair in a sharp blunt bob with straight fringe catching studio light, her chin resting on both hands with elbows propped, wearing a soft tie-dye pink and white t-shirt. Her expression is serene and slightly playful, large eyes looking down at the street below, glossy skin rendering with hyperreal CGI detail, the billboard so realistic she appears to physically lean out of the building toward the crossing. The LED screen emits a powerful glow that spills blue and pink light onto nearby building facades and the street.\n\nMidground: the famous Shibuya train overpass cutting horizontally across the scene, a bright green Yamanote line train passing along the elevated tracks with lit windows, Japanese kanji signage on the station reading \"渋谷駅\" illuminated from within, utility poles and traffic signals with glowing red and green lights, dense foliage of street trees silhouetted against illuminated shop fronts.\n\nBackground and surrounding environment: towering Shibuya skyscrapers with thousands of lit office windows creating a grid of warm yellow points, massive vertical LED billboards on adjacent buildings blazing with animated advertisements in saturated colors (neon pink, electric cyan, acid green, hot red), Japanese kanji and katakana signage everywhere, smaller storefronts at street level glowing with warm incandescent and cool fluorescent light, the deep blue twilight sky visible between buildings with a few wispy clouds still catching last light.\n\nForeground activity: the zebra-striped Shibuya crossing filled with pedestrians caught mid-stride from multiple directions, tourists and locals, some with umbrellas, some with backpacks and shopping bags, a few wearing face masks, their figures rim-lit by the colorful billboards above, long soft shadows from mixed light sources, wet asphalt from a light rain earlier reflecting all the neon colors in shimmering puddles like a liquid rainbow.\n\nComposition: vertical 4:5 format, eye-level street photographer perspective from within the crossing, the giant 3D billboard dominating the upper two-thirds of the frame, crossing and pedestrians anchoring the lower third, deep four-layer staging (pedestrians foreground / train overpass and street signage midground / 3D billboard and nearby buildings upper-mid / distant skyline and sky background), symmetrical framing with the billboard centered, rule-of-thirds placing the billboard character's face on the upper intersection.\n\nLighting: classic blue hour magic light — cool cobalt ambient sky fill balanced perfectly with warm and colorful practical lights from the city, the 3D billboard acting as a massive soft light source casting blue-pink glow on the crossing below, mixed color temperature creating rich visual tension (warm incandescent windows vs cool LED billboards vs deep blue sky), rim light on pedestrians from multiple neon sources, reflections multiplying every light source on the wet street.\n\nColor grading: rich saturated cinematic palette — deep cobalt and royal blue sky, electric blue hero hair, hot pink and magenta from billboard, warm amber window lights, acid-green train and traffic signals, hot red tail lights and neon signage, reflective chrome highlights on wet asphalt, preserved shadow detail, high contrast, Fuji Eterna cinema film emulation, subtle halation blooming around every light source, fine organic grain, cinematic anamorphic flare on brightest lights, glossy Blade Runner 2049 × Wong Kar-wai color science.\n\nShot on Sony A7R V with Sony 24mm f/1.4 GM lens, f/2.8 for shallow depth in foreground pedestrians with sharp focus on the billboard, ISO 800, 1/60s handheld to allow slight motion blur on walking pedestrians. Liam Wong × Masashi Wakui × Takashi Yasui Tokyo neon street photography style, Ghost in the Shell × Blade Runner cyberpunk aesthetic meets authentic documentary Shibuya atmosphere, hyperreal 3D billboard phenomenon, ultra-detailed, vibrant nighttime urban energy.",
+  "detalles": {
+   "Tipo": "Texto a imagen",
+   "Formato": "3:4 vertical",
+   "Calidad": "Alta resolución"
+  }
+ },
+ {
+  "titulo": "Comercial de gomitas",
+  "tipo": "Video",
+  "src": "/files/ej/v4.mp4",
+  "thumb": "/files/ej/v4.webp",
+  "ar": "16/9",
+  "prompt": "",
+  "nota": "Comercial de producto con movimiento de cámara y partículas, listo para redes o TV.",
+  "detalles": {
+   "Tipo": "Video con IA",
+   "Formato": "16:9 horizontal",
+   "Duración": "9 s"
+  }
+ },
+ {
+  "titulo": "Uniforme de academia",
+  "tipo": "Imagen",
+  "src": "/files/ej/e2.webp",
+  "thumb": "/files/ej/e2-s.webp",
+  "ar": "9/16",
+  "prompt": "ghost mannequin fashion mockup, invisible mannequin, no person, full outfit displayed front view, centered, K-pop idol inspired magic academy uniform in emerald green and silver: crisp white oversized shirt with rolled-up sleeves, its front tails tied in a casual knot at the waistline of a high-waisted skirt, loosened emerald green and silver striped tie, short black pleated skirt with a silver chain belt and a small silver lynx charm, black opaque tights, glossy black platform ankle boots with silver buckles, short black cape with emerald green lining draped over one shoulder, effortless stylish idol look, painterly semi-realistic digital illustration, soft studio lighting, isolated on a solid flat magenta background (#FF00FF), no shadow, no floor, no gradient",
+  "detalles": {
+   "Tipo": "Texto a imagen",
+   "Formato": "9:16 vertical",
+   "Calidad": "Alta resolución"
+  }
+ },
+ {
+  "titulo": "Lata de bebida",
+  "tipo": "Video",
+  "src": "/files/ej/v2.mp4",
+  "thumb": "/files/ej/v2.webp",
+  "ar": "3/4",
+  "prompt": "",
+  "nota": "Video de producto para una marca de bebidas: de fondo negro a escena tropical.",
+  "detalles": {
+   "Tipo": "Video con IA",
+   "Formato": "3:4 vertical",
+   "Duración": "8 s"
+  }
+ },
+ {
+  "titulo": "Póster de exposición",
+  "tipo": "Imagen",
+  "src": "/files/ej/e4.webp",
+  "thumb": "/files/ej/e4-s.webp",
+  "ar": "3/4",
+  "prompt": "A vertical exhibition invitation poster in the aesthetic of 1970s–80s punk silkscreen print design. Gritty, graphic, high-contrast, DIY zine energy with halftone grain and limited screen-printed color palette.\nCanvas: Vertical 2:3 portrait poster. The entire composition sits inside a rough hand-drawn black frame border with scratchy, uneven edges — like an imperfect screen-print registration.\nBackground (split into two asymmetric zones):\n\nUpper-right quadrant: Solid saturated vermilion-red color block with heavy halftone grain and small printing imperfections. A large stylized yellow circular graphic element floats in this zone — resembling an abstract sun or a spinning vinyl record, with two smaller circles inside suggesting eyes or planetary orbits. Thin yellow dashed divider lines run horizontally along the bottom edge of this block.\nLower-left / left side: Deep charcoal-black zone with a large portrait silhouette (described below). A small cream-white rectangular frame in the upper-left corner contains a stylized letter \"F\" or abstract geometric mark in a vermilion-red, suggesting a catalog page reference.\nLower-right quadrant: Cream off-white zone with another portrait silhouette.\n\nCentral subjects (two stylized portraits, high-contrast silkscreen treatment):\n\nLeft portrait (dominant, upper-left): A bold graphic silhouette of a person with a spiky mohawk hairstyle rendered as sharp jagged triangular spikes rising from the head. Wearing oversized square-framed sunglasses with vivid yellow lenses, a single dangling hoop earring. Skin rendered in grainy halftone dots of cool grey-blue over cream, face expression confident and defiant. Shoulders wrapped in a bright yellow garment, partially visible at the bottom. Classic punk / new-wave energy.\nRight portrait (lower-right, partially behind the first figure): A second figure, shaved head / bald, shown in three-quarter profile, also rendered in halftone dots of cool grey-blue over cream. Wearing a single large yellow teardrop-shaped earring. Eyes are dark voids, lips pressed in a neutral serious expression. More meditative, balancing the aggressive energy of the left figure.\n\nBoth portraits have the distinctive silkscreen halftone dot pattern with slightly offset color registration, giving them that authentic 1970s concert-poster grain. Slight ink bleed and imperfect edges add to the DIY feel.\nTypography overlay (arranged around the portraits):\n\nTop-left banner (condensed bold sans-serif, cream white on black): Diagonal tag reading \"VOL. 07 — / NEW WORK / 2026\" in condensed uppercase.\nMassive artist name (center-bottom, spanning wide, bold chunky condensed sans-serif, deep black on cream/yellow zone): Split onto two lines, the name reads:\n\"MARCO / VALDEZ\" (invented artist name)\nThe typography is rough, slightly misaligned, with visible ink-imperfections at the edges — like a letterpress print. One letter tilted slightly.\nBelow the name (smaller italic serif, black on cream): \"a solo exhibition of / paintings, prints, and noise\"\nRight side, vertical text (small condensed uppercase sans-serif, cream on red): Running vertically bottom-to-top: \"OPENING NIGHT · FRIDAY 14 MARCH · 7PM TILL LATE\".\nBottom strip (thin horizontal band across very bottom, cream white background, black text): Small uppercase sans-serif info bar:\n\"HALL 4 GALLERY · WAREHOUSE DISTRICT · 24 BERGMANNSTRASSE · BERLIN / ADMISSION FREE · DRINKS PROVIDED · RSVP @HALLFOURGALLERY\"\nSticker-badge (small, in the upper-right vermilion zone): A small circular stamp-like graphic with rough edges, inside it tiny black text: \"LIMITED / RUN / 200 / POSTERS\" arranged in a tight circle.\n\nPalette: strictly limited silkscreen palette — vermilion-red (#E4401C), saturated yellow (#FFD500), deep charcoal-black (#141414), cream off-white (#F4EDD8). No gradients, no shadows beyond the halftone dots, everything flat with printed texture. Typography: heavy condensed bold sans-serif for titles (like Druk Wide Bold, Knockout Heavyweight, or Tungsten), condensed uppercase sans for meta info, italic serif for subtitle. Mood: punk-rock, rebellious, intellectual, underground-gallery energy, 1977 London meets 1984 New York no-wave scene. Finish: heavy halftone grain, screen-print texture, slight ink misregistration, rough edges, scratchy hand-drawn borders. Behance / design-archive quality exhibition poster, 4k vertical.",
+  "detalles": {
+   "Tipo": "Texto a imagen",
+   "Formato": "3:4 vertical",
+   "Calidad": "Alta resolución"
+  }
+ },
+ {
+  "titulo": "Retrato de modelo",
+  "tipo": "Imagen",
+  "src": "/files/ej/e1.webp",
+  "thumb": "/files/ej/e1-s.webp",
+  "ar": "4/5",
+  "prompt": "portrait of a male model Atypical and modern beauty : crooked nose, ears that stick out, thick eyebrow, Fit and toned, Caucasian, Mid 30s",
+  "detalles": {
+   "Tipo": "Texto a imagen",
+   "Formato": "4:5 vertical",
+   "Calidad": "Alta resolución"
+  }
+ },
+ {
+  "titulo": "Entrenamiento en el gym",
+  "tipo": "Video",
+  "src": "/files/ej/v5.mp4",
+  "thumb": "/files/ej/v5.webp",
+  "ar": "4/3",
+  "prompt": "",
+  "nota": "Escena de gimnasio con cámara en movimiento, ideal para marcas fitness.",
+  "detalles": {
+   "Tipo": "Video con IA",
+   "Formato": "4:3 horizontal",
+   "Duración": "15 s"
+  }
+ },
+ {
+  "titulo": "Selfie en el reflejo",
+  "tipo": "Imagen",
+  "src": "/files/ej/e6.webp",
+  "thumb": "/files/ej/e6-s.webp",
+  "ar": "9/16",
+  "prompt": "Contemporary commercial lifestyle photograph, luxury snow-sports campaign aesthetic, Moncler × Prada Linea Rossa × Arc'teryx × Jacquemus Ski campaign style, authentic iPhone 16 Pro aesthetic — looks like a high-end campaign shot captured casually on a phone. Mid-action ski resort scene on a sunny bluebird winter day.\n\nHero concept: a playful commercial selfie moment — a young man and young woman, both snowboarders, pause mid-slope for an intimate joyful selfie where the woman photographs her own reflection in the massive mirrored lens of the man's ski goggles, creating a clever double-portrait.\n\nHero subject foreground: a handsome young man in his mid-twenties, slight stubble, confident relaxed expression with a small knowing smile, wearing a ski helmet and oversized chrome-mirrored ski goggles with a reflective silver-blue lens that fills most of the frame. His face is visible below the goggles — strong jaw, natural tan. He wears a vivid electric-orange puffer jacket with technical stitching details, a cream neck gaiter pulled down under his chin, and carries a snowboard on his shoulder. Shot in a three-quarter portrait angle from slightly below eye level.\n\nReflected in his mirrored goggle lens (the creative heart of the image): the young woman photographer reflected perfectly, holding up an iPhone 16 Pro at arm's length (the phone's distinctive camera module visible). She wears a hot-pink and magenta gradient ski suit with retro 90s-inspired color-blocking, white ski helmet, long dark hair spilling out in two loose braids, huge bright smile with teeth showing, joyful candid energy. Behind her in the reflection: snowy alpine mountain peaks, bluebird sky, other skiers as small figures, a wooden chalet lodge in the distance. The entire reflected scene is sharp and detailed, taking up both lenses of the goggles with slight wide-angle fisheye distortion typical of curved goggle glass.\n\nMidground and background (real, not reflected): snowy ski slope behind the man with moderate depth-of-field (not super creamy, consistent with phone sensor), other skiers and snowboarders small in the distance, a mountain chairlift crossing the upper right corner, pine trees dusted with snow, dramatic snow-capped alpine peaks against a deep saturated cobalt-blue winter sky, golden low-angle afternoon sun creating warm rim light.\n\nComposition: natural handheld phone framing, portrait orientation, tight head-and-shoulders shot of the man with the goggles occupying roughly 40% of the frame as the visual hero, the reflected selfie composition centered in the goggles, rule-of-thirds placing the goggles on the upper-third, clean composition with generous breathing room, slight imperfection in framing consistent with phone handheld capture.\n\nLighting: bright golden-hour alpine sunlight from camera-right, strong warm rim light wrapping the man's face and jacket, crisp highlights on the mirrored goggles, reflected light from white snow acting as a natural giant bounce fill, high-key overall exposure, that specific crisp high-altitude mountain light quality.\n\nColor grading: punchy commercial palette with authentic iPhone computational photography signature — electric orange jacket popping aggressively against deep cobalt-blue sky (complementary color contrast at maximum), hot pink and magenta in the reflection for a second color pop, chrome silver-blue mirrored goggle lens, pure bright snow whites, golden warm skin tones, deep saturated sky blues, slightly aggressive HDR shadow lift typical of Smart HDR 5, extended dynamic range preserving both sky detail and shadow detail simultaneously, natural iPhone color science with warm skin rendering and slightly boosted blues and greens, high micro-contrast sharpness characteristic of computational photography, subtle deep fusion pixel-level detail, clean digital clarity without film grain, no muted tones.\n\nShot on iPhone 16 Pro main 48MP Fusion camera at 24mm equivalent focal length, f/1.78 aperture, ProRAW capture, natural golden-hour alpine sunlight, handheld. Computational photography aesthetic with Smart HDR 5, Photonic Engine rendering, and Deep Fusion detail enhancement visible. Cass Bird × Jack Davison × Charlie Engman contemporary commercial campaign style captured on phone, Moncler × Prada Linea Rossa × Arc'teryx ski campaign aesthetic, Jacquemus iPhone campaign energy, Monster Children editorial quality, joyful high-energy couple, clever conceptual selfie construction, premium ski lifestyle shot authentically on iPhone, ultra-detailed, vivid saturated alpine color palette.",
+  "detalles": {
+   "Tipo": "Texto a imagen",
+   "Formato": "9:16 vertical",
+   "Calidad": "Alta resolución"
+  }
+ },
+ {
+  "titulo": "Prueba de outfits",
+  "tipo": "Video",
+  "src": "/files/ej/v3.mp4",
+  "thumb": "/files/ej/v3.webp",
+  "ar": "3/4",
+  "prompt": "",
+  "nota": "Video de moda tipo \"probándome ropa\", con cambio de look en la misma toma.",
+  "detalles": {
+   "Tipo": "Video con IA",
+   "Formato": "3:4 vertical",
+   "Duración": "15 s"
+  }
+ },
+ {
+  "titulo": "Lavado en el desierto",
+  "tipo": "Imagen",
+  "src": "/files/ej/e7.webp",
+  "thumb": "/files/ej/e7-s.webp",
+  "ar": "3/4",
+  "prompt": "Cinematic candid editorial photograph, shot on 35mm full-frame camera with 50mm lens (Sony A7 IV or Canon R5), Kodak Portra 400 film grain, bright direct desert afternoon sunlight, warm nostalgic color grade with sun-bleached highlights and deep cool shadows, Gregory Halpern meets Petra Collins documentary-fashion mood.\nA photograph captured from just behind and to the side of a vintage boxy 1990s compact off-road SUV (a small square 4x4 similar to a Suzuki Samurai or Lada Niva in silhouette, but with no visible badges, lettering, or logos anywhere on the body) in the middle of a rough open-air self-service desert car wash. The SUV is finished in pale dusty sky-blue paint with a square tailgate, a chunky black rubber bumper, red rectangular taillights, a black door handle, and a large beefy spare off-road tire mounted prominently on the rear tailgate — the tire's aggressive tread pattern visible, its steel wheel rim showing decorative circular cutouts and a central hub, the tire dripping with thick foaming soap suds cascading down its sidewall.\nThe entire rear glass window of the SUV is streaming with water and soap — a pressurized jet of water arcs in from the upper-left of the frame, caught mid-air as crystal-clear thin stream, splashing and hitting the glass, creating bright white rivulets and dense foamy suds that crawl down across the window surface. The glass is half-obscured by the soap pattern but through it, two figures are faintly visible inside the SUV, blurred and distorted by the running water like a dreamlike impressionist painting.\nInside the vehicle, a young European woman with pale porcelain skin, delicate features, and short wavy dark chocolate-brown hair is seated in the driver's seat, her face in soft profile turned toward her companion. She wears a fitted cream ribbed cotton tank top. Beside her in the passenger seat is a young man with curly dark brown hair, wearing a faded forest-green vintage t-shirt, his face seen from near-profile as he leans closer to her with an amused half-smile. Their interaction reads as an intimate quiet moment — mid-conversation, mid-laugh — while the car is being absurdly washed around them. Their features are softened and watery through the glass, the running water creating a dreamlike distortion effect on both faces.\nSurrounding environment: a rough concrete self-service car wash bay in the middle of an open arid desert landscape — dusty yellow-tan sand and scrub brush rolling out to distant flat horizon on the left side of the frame, a pale hazy blue desert sky with thin wispy clouds, a chain-link fence in the far background, a tall metal utility pole with blue water hoses coiled and hanging down at the left edge of the frame, a small yellow metal payment box beside it. A coiled royal-blue rubber pressure hose runs from the utility pole toward the SUV. Stained concrete pavement beneath the vehicle darkened with water.\nLighting: harsh direct desert afternoon sunlight from camera-left creating strong warm directional light, casting sharp shadows on the SUV's sky-blue body and highlighting every soap suds bubble and water droplet. The water jet catches pinpoints of sunlight like sparkling diamonds in mid-air. The rear tire casts a deep dark shadow across the soapy tailgate. Warm golden-hour-adjacent light with slight haze of atomized water mist visible in the sunbeams.\nComposition: vertical 2:3 portrait orientation, the SUV's rear tailgate and spare tire dominate the right two-thirds of the frame as a chunky graphic visual anchor — the large black tire in the middle-right acts as a strong circular focal point with the two watery human silhouettes visible behind the soapy window to its left. The water jet arcs in from upper-left corner creating a dynamic diagonal line across the upper third. The desert environment opens out into negative space on the left side of the frame, providing contrast and scale. The pale blue of the SUV echoes the pale blue of the distant sky.\nColor palette: sun-faded pale sky-blue SUV paint, jet-black tire rubber, silver steel wheel rim, crystalline water droplets and bright white soap foam, tomato-red taillight pop, warm sun-bleached dusty yellow desert, pale hazy blue sky, royal-blue rubber hose accent, cream ribbed top, forest-green t-shirt, dark chocolate-brown hair, porcelain skin tones distorted through the wet glass. Fine film grain, warm sun-drenched clarity, soft dreamy water-distortion effect through the glass, sharp focus on the soap-covered tire and the incoming water jet. Editorial documentary-fashion aesthetic, candid summer-road-trip storytelling mood, reminiscent of spreads in i-D, Purple Magazine, and Apartamento.",
+  "detalles": {
+   "Tipo": "Texto a imagen",
+   "Formato": "3:4 vertical",
+   "Calidad": "Alta resolución"
+  }
+ },
+ {
+  "titulo": "Llegó justo a tiempo",
+  "tipo": "Imagen",
+  "src": "/files/ej/e3.webp",
+  "thumb": "/files/ej/e3-s.webp",
+  "ar": "3/4",
+  "prompt": "An office worker who has just barely arrived at work on time, sitting upright in an office chair at their desk, catching their breath after rushing to work, feet firmly planted on the floor, still wearing their business jacket, a work bag beside the desk, modern corporate office environment, candid everyday office life moment, realistic corporate environment, 2000s romantic-comedy film mood, natural light, no text, no brand logos, no watermark",
+  "detalles": {
+   "Tipo": "Texto a imagen",
+   "Formato": "3:4 vertical",
+   "Calidad": "Alta resolución"
+  }
+ }
 ];
 (function(){
   var E = window.NF_EJEMPLOS, dlg = document.getElementById('nfv'); if (!dlg || !dlg.showModal) return;
@@ -5817,11 +5974,11 @@ window.NF_EJEMPLOS = [
       dl = document.getElementById('nfv-dl'), refs = document.getElementById('nfv-refs'), cp = document.getElementById('nfv-copy');
   var esVideo = function(s){ return /\.(mp4|webm)(\?|$)/i.test(s || ''); };
   function abrir(e, arte){
-    ttl.textContent = e.titulo; pr.textContent = e.prompt; cp.textContent = 'Copiar'; var h = document.getElementById('nfv-hint'); if (h) h.textContent = '';
+    ttl.textContent = e.titulo; pr.textContent = e.prompt || ''; var conP = !!e.prompt, nota = document.getElementById('nfv-nota'); document.getElementById('nfv-pbox').hidden = !conP; document.getElementById('nfv-usar').style.display = conP ? '' : 'none'; nota.hidden = !e.nota; nota.textContent = e.nota || ''; cp.textContent = 'Copiar'; var h = document.getElementById('nfv-hint'); if (h) h.textContent = '';
     media.textContent = '';
     if (e.src) {
       var el;
-      if (esVideo(e.src)) { el = document.createElement('video'); el.src = e.src; el.controls = true; el.autoplay = true; el.loop = true; el.playsInline = true; if (e.poster) el.poster = e.poster; }
+      if (esVideo(e.src)) { el = document.createElement('video'); el.src = e.src; el.controls = true; el.autoplay = true; el.loop = true; el.muted = true; el.playsInline = true; if (e.thumb) el.poster = e.thumb; }
       else { el = document.createElement('img'); el.src = e.src; el.alt = e.titulo; }
       media.appendChild(el);
     } else { var a = document.createElement('div'); a.className = 'nfv-art ' + arte; a.style.background = 'var(--art)'; media.appendChild(a); }
@@ -5832,18 +5989,26 @@ window.NF_EJEMPLOS = [
     dlg.showModal();
   }
   function cerrar(){ var v = media.querySelector('video'); if (v) v.pause(); dlg.close(); }
+  var vids = [];
   document.querySelectorAll('.nf2-track').forEach(function(track){
     var oculta = track.getAttribute('aria-hidden') === 'true';
     track.querySelectorAll('.nf2-shot').forEach(function(shot, i){
       var e = E[i % E.length]; if (!e) return;
       var arte = (shot.className.match(/\ba\d\b/) || [''])[0];
       // Miniatura: si hay archivo, reemplaza el color de muestra
-      if (e.src) { var m; if (esVideo(e.src)) { m = document.createElement('video'); m.src = e.src; m.muted = true; m.loop = true; m.autoplay = true; m.playsInline = true; m.preload = 'metadata'; if (e.poster) m.poster = e.poster; } else { m = document.createElement('img'); m.src = e.src; m.alt = ''; m.loading = 'lazy'; } shot.insertBefore(m, shot.firstChild); }
+      if (e.ar) shot.style.setProperty('--ar', e.ar);
+      var lab = shot.querySelector('span'); if (lab) lab.textContent = e.tipo;
+      if (e.src) { var m; if (esVideo(e.src)) { m = document.createElement('video'); m.muted = true; m.loop = true; m.playsInline = true; m.preload = 'none'; m.poster = e.thumb || ''; m.setAttribute('data-src', e.src); vids.push(m); } else { m = document.createElement('img'); m.src = e.thumb || e.src; m.alt = ''; m.loading = 'lazy'; m.decoding = 'async'; } shot.insertBefore(m, shot.firstChild); }
       shot.setAttribute('role', 'button'); shot.setAttribute('tabindex', oculta ? '-1' : '0'); shot.setAttribute('aria-label', 'Ver ejemplo: ' + e.titulo);
       shot.addEventListener('click', function(){ abrir(e, arte); });
       shot.addEventListener('keydown', function(ev){ if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); abrir(e, arte); } });
     });
   });
+  var quieto = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if ('IntersectionObserver' in window && !quieto) {
+    var io = new IntersectionObserver(function(es){ es.forEach(function(x){ var v = x.target; if (x.isIntersecting) { if (!v.src) v.src = v.getAttribute('data-src'); var p = v.play(); if (p && p.catch) p.catch(function(){}); } else if (v.src) v.pause(); }); }, { rootMargin: '120px' });
+    vids.forEach(function(v){ io.observe(v); });
+  }
   document.getElementById('nfv-x').addEventListener('click', cerrar);
   document.getElementById('nfv-cta').addEventListener('click', cerrar);
   var STUDIO = 'https://studio.neuroflix.pro/', hint = document.getElementById('nfv-hint');
