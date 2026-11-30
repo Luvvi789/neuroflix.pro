@@ -5415,6 +5415,45 @@
 .nf2-news a:hover{background:rgba(255,255,255,.2)}
 .nf2-news b{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#120a33;background:#c9f2d9;border-radius:999px;padding:4px 9px}
 .nf2-news span{color:#cfc8ea}
+
+/* Planes estilo tarjetas grandes */
+.hp-head{text-align:center;margin-bottom:28px}
+.hp-head .nf2-sub{margin-left:auto;margin-right:auto}
+.hp-pill{display:inline-flex;align-items:center;gap:10px;margin-top:16px;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 8px 6px 14px;font-size:13px;color:#e2dcf5;background:rgba(255,255,255,.06)}
+.hp-pill b{font-size:12px;color:#fff;background:#ff2d78;border-radius:999px;padding:4px 10px}
+.hp-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;align-items:stretch}
+.hp-card{position:relative;display:flex;flex-direction:column;border-radius:24px;padding:22px 20px 18px;color:#fff;overflow:hidden;border:1px solid rgba(255,255,255,.14);background:linear-gradient(160deg,#2a2550,#15112f)}
+.hp-card.c2{background:linear-gradient(160deg,#2f2a63,#18133a)}
+.hp-card.c3{background:linear-gradient(160deg,#ff5fa2 0%,#d63384 45%,#7a1f6a 100%);border-color:rgba(255,255,255,.3);box-shadow:0 30px 80px -40px rgba(255,80,160,.9)}
+.hp-card.c4{background:linear-gradient(160deg,#e6ff6a 0%,#a6e23a 45%,#4a8a1c 100%);color:#132006;border-color:rgba(255,255,255,.45);box-shadow:0 30px 90px -35px rgba(190,255,90,.85)}
+.hp-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.hp-top h3{font-family:"Archivo","Inter V",system-ui,sans-serif;font-weight:800;font-stretch:108%;font-size:32px;line-height:1;letter-spacing:-.02em;margin:0}
+.hp-pop{font-size:12px;font-weight:700;border-radius:999px;padding:4px 10px;background:rgba(19,32,6,.14);color:#132006}
+.hp-sub{margin:8px 0 0;font-size:14px;opacity:.85}
+.hp-price{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:20px 0 2px}
+.hp-price s{font-family:"Archivo",system-ui,sans-serif;font-weight:800;font-size:19px;opacity:.6;flex-basis:100%;margin-bottom:-2px}
+.hp-price strong{font-family:"Archivo",system-ui,sans-serif;font-weight:800;font-stretch:110%;font-size:40px;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.hp-price span{font-size:13px;opacity:.85}
+.hp-eq{margin:4px 0 0;font-size:13.5px;opacity:.9;flex:1}
+.hp-btn{margin-top:18px;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;background:#fff;color:#120a33;font-weight:700;font-size:15px;border-radius:14px;padding:13px 12px;text-decoration:none;box-shadow:0 10px 26px -12px rgba(0,0,0,.6)}
+.hp-btn:hover{background:#f3efff}
+.hp-btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.hp-save{font-size:11.5px;font-weight:800;color:#fff;background:#ff2d78;border-radius:999px;padding:3px 8px;white-space:nowrap}
+.hp-incl{margin-top:22px;border:1px solid rgba(255,255,255,.16);border-radius:24px;background:rgba(255,255,255,.05);padding:24px}
+.hp-incl-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.hp-incl-h h3{font-size:20px;font-weight:700;margin:0}
+.hp-incl-h span{font-size:14px;color:#cfc8ea}
+.hp-grps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.hp-grp h4{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#d9ff7a;margin:0 0 12px}
+.hp-grp ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.hp-grp li{position:relative;padding-left:24px;font-size:14px;line-height:1.4;color:#cfc8ea}
+.hp-grp li b{color:#fff;font-weight:600}
+.hp-grp li:before{content:"";position:absolute;left:0;top:2px;width:16px;height:16px;border-radius:50%;background:#c6f24a;-webkit-mask:radial-gradient(circle,transparent 0 0) ,linear-gradient(#000,#000)}
+.hp-grp li:after{content:"";position:absolute;left:5px;top:5px;width:4px;height:7px;border:solid #132006;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.hp-extra{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;padding-top:18px;border-top:1px solid rgba(255,255,255,.12)}
+.hp-extra span{font-size:13.5px;color:#fff;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:6px 12px;background:rgba(255,255,255,.06)}
+@media(max-width:1080px){.hp-cards{grid-template-columns:repeat(2,1fr)}.hp-grps{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.hp-cards,.hp-grps{grid-template-columns:1fr}.hp-incl{padding:18px}}
 </style>
 
 <style>
@@ -5613,47 +5652,52 @@
   <!-- Precio -->
   <section class="nf2-sec" id="precio">
     <div class="nf2-wrap">
-      <div class="nf2-headrow">
-        <div><div class="nf2-eyebrow">Planes</div><h2 class="nf2-h2">Elige tu plan</h2><p class="nf2-sub" style="margin-top:10px">Todos los planes incluyen lo mismo. Cuanto más largo, más ahorras.</p></div>
-        <a class="nf2-link" href="/prueba">¿Primero quieres probar? 50 min gratis →</a>
+      <div class="hp-head">
+        <div class="nf2-eyebrow">Planes</div>
+        <h2 class="nf2-h2">Un acceso, más de 30 herramientas</h2>
+        <p class="nf2-sub">Todos los planes incluyen lo mismo. Cuanto más largo, más ahorras.</p>
+        <div class="hp-pill"><span>Precios en USD</span><b>Ahorra hasta 40%</b></div>
       </div>
-      <div class="nf2-plans">
-        <div class="nf2-plan">
-          <h3>Mensual</h3>
-          <div class="nf2-pr"><strong>$19,99</strong><span>USD / mes</span></div>
-          <p class="nf2-pm">Se cobra cada mes</p>
-          <a class="nf2-btn ghost" href="https://buy.stripe.com/dRmaEX0iq7Oy3a6dBL3oA1q">Elegir mensual</a>
+      <div class="hp-cards">
+        <div class="hp-card c1">
+          <div class="hp-top"><h3>Mensual</h3></div>
+          <p class="hp-sub">Para empezar a crear</p>
+          <div class="hp-price"><strong>$19,99</strong><span>USD / mes</span></div>
+          <p class="hp-eq">Se cobra cada mes</p>
+          <a class="hp-btn" href="https://buy.stripe.com/dRmaEX0iq7Oy3a6dBL3oA1q">Elegir mensual</a>
         </div>
-        <div class="nf2-plan">
-          <span class="nf2-save">Ahorras 17%</span>
-          <h3>Trimestral</h3>
-          <div class="nf2-pr"><strong>$49,99</strong><span>USD / 3 meses</span></div>
-          <p class="nf2-pm">Equivale a $16,66 al mes</p>
-          <a class="nf2-btn ghost" href="https://buy.stripe.com/9B628qbAacJz3GVbmMabK03">Elegir trimestral</a>
+        <div class="hp-card c2">
+          <div class="hp-top"><h3>Trimestral</h3></div>
+          <p class="hp-sub">Para crear todas las semanas</p>
+          <div class="hp-price"><s>$59,97</s><strong>$49,99</strong><span>USD / 3 meses</span></div>
+          <p class="hp-eq">Equivale a $16,66 al mes</p>
+          <a class="hp-btn" href="https://buy.stripe.com/9B628qbAacJz3GVbmMabK03">Elegir trimestral<span class="hp-save">−17% · Ahorras $9,98</span></a>
         </div>
-        <div class="nf2-plan">
-          <span class="nf2-save">Ahorras 30%</span>
-          <h3>Semestral</h3>
-          <div class="nf2-pr"><strong>$83,99</strong><span>USD / 6 meses</span></div>
-          <p class="nf2-pm">Equivale a $14 al mes</p>
-          <a class="nf2-btn ghost" href="https://buy.stripe.com/eVq6oG1ZA8tjcdr3UkabK02">Elegir semestral</a>
+        <div class="hp-card c3">
+          <div class="hp-top"><h3>Semestral</h3></div>
+          <p class="hp-sub">Para proyectos constantes</p>
+          <div class="hp-price"><s>$119,94</s><strong>$83,99</strong><span>USD / 6 meses</span></div>
+          <p class="hp-eq">Equivale a $14 al mes</p>
+          <a class="hp-btn" href="https://buy.stripe.com/eVq6oG1ZA8tjcdr3UkabK02">Elegir semestral<span class="hp-save">−30% · Ahorras $35,95</span></a>
         </div>
-        <div class="nf2-plan hot">
-          <span class="nf2-save">Mejor precio · Ahorras 40%</span>
-          <h3>Anual</h3>
-          <div class="nf2-pr"><strong>$144,99</strong><span>USD / año</span></div>
-          <p class="nf2-pm">Equivale a $12,08 al mes</p>
-          <a class="nf2-btn" href="https://buy.stripe.com/6oU6oG33EbFvcdreyYabK01">Elegir anual</a>
+        <div class="hp-card c4">
+          <div class="hp-top"><h3>Anual</h3><span class="hp-pop">✦ Más popular</span></div>
+          <p class="hp-sub">Para creadores en serio</p>
+          <div class="hp-price"><s>$239,88</s><strong>$144,99</strong><span>USD / año</span></div>
+          <p class="hp-eq">Equivale a $12,08 al mes</p>
+          <a class="hp-btn" href="https://buy.stripe.com/6oU6oG33EbFvcdreyYabK01">Elegir anual<span class="hp-save">−40% · Ahorras $94,89</span></a>
         </div>
       </div>
-      <div class="nf2-incl">
-        <span>Video, imagen, música y texto con IA</span><span>Nuevos modelos cada mes</span><span>Grupo de networking</span><span>Soporte por WhatsApp</span><span>Cancela cuando quieras</span>
+      <div class="hp-incl">
+        <div class="hp-incl-h"><h3>Incluido en todos los planes</h3><span>Más de 30 herramientas en una sola cuenta · nuevas cada mes</span></div>
+        <div class="hp-grps"><div class="hp-grp"><h4>Video e imagen con IA</h4><ul><li><b>Asistente de IA avanzado</b> para texto e imágenes</li><li><b>Videos realistas con IA</b></li><li><b>Videos ultra realistas</b> con un segundo motor de video</li><li><b>Avatares con IA</b> que hablan en video</li><li><b>Mejorar y restaurar fotos</b></li><li><b>Vectorizar imágenes</b> a SVG, PDF, EPS y DXF</li></ul></div><div class="hp-grp"><h4>Música, voz y audio</h4><ul><li><b>Canciones con IA</b> con letra o instrumentales</li><li><b>Texto a Voz NeuroFlix</b> con emociones y pausas naturales</li><li><b>Transcripción de audio</b> en más de 98 idiomas</li><li><b>Mejorar el audio</b> de tus grabaciones</li></ul></div><div class="hp-grp"><h4>Edición y diseño</h4><ul><li><b>Edición de video profesional</b> rápida y fácil</li><li><b>Edición de fotos</b> incluido formato RAW</li><li><b>Diseño gráfico</b> logos, mockups y redes</li><li><b>Videos, logos y sitios</b> con plantillas</li><li><b>Presentaciones dinámicas</b></li><li><b>Pack de plugins de diseño</b></li></ul></div><div class="hp-grp"><h4>Recursos y estudio</h4><ul><li><b>Videos, música y efectos</b> de stock</li><li><b>Vectores e íconos</b> premium</li><li><b>Resúmenes y mapas conceptuales</b> de tus documentos</li><li><b>Resumir y editar PDF</b> con IA</li><li><b>Parafrasear y mejorar textos</b></li><li><b>Libros, audiolibros y cursos</b> creativos online</li></ul></div></div>
+        <div class="hp-extra"><span>Grupo de networking de creadores</span><span>Soporte por WhatsApp</span><span>Herramientas nuevas cada mes</span><span>Cancela cuando quieras</span></div>
       </div>
       <div class="nf2-trial">
         <div><h3>Pruébalo gratis 50 minutos</h3><p>Sin tarjeta y sin compromiso. Tu acceso aparece en pantalla al instante y te llega por correo.</p></div>
         <a class="nf2-btn" href="/prueba">Probar gratis</a>
       </div>
-      <p class="nf2-fine" style="text-align:center">Suscripción de renovación automática · Cancela cuando quieras en <a href="/cancelar">neuroflix.pro/cancelar</a> · Pago seguro con Stripe · ¿Prefieres pagar con USDT? <a href="https://wa.me/+5511910346676" target="_blank" rel="noopener noreferrer">Escríbenos</a></p>
+      <p class="nf2-fine" style="text-align:center">Suscripción de renovación automática · Cancela cuando quieras en <a href="/cancelar">neuroflix.pro/cancelar</a> · Pago seguro con Stripe · ¿Prefieres pagar con USDT? <a href="https://wa.me/+5511910346676" target="_blank" rel="noopener noreferrer">Escríbenos</a><br>Las herramientas disponibles pueden cambiar con el tiempo; algunas tienen límites de uso diario.</p>
     </div>
   </section>
 
