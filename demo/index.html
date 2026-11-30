@@ -4910,7 +4910,27 @@
   </div>
 
 
-<div class="nf2-herospace" style="height:96px"></div>
+<style>
+.nf2-promo{padding:150px 20px 0;margin-bottom:-70px;display:flex;justify-content:center;position:relative;z-index:2}
+.nf2-promo-box{position:relative;width:100%;max-width:900px;aspect-ratio:16/9;border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,.18);background:#07041a;box-shadow:0 30px 100px -30px rgba(150,120,255,.85)}
+.nf2-promo-box video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.nf2-snd{position:absolute;right:14px;bottom:14px;display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:10px 16px 10px 12px;background:#fff;color:#120a33;font:600 14px/1 "Inter V",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer;box-shadow:0 10px 30px -10px rgba(10,5,40,.8)}
+.nf2-snd:hover{background:#efe9ff}.nf2-snd:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.nf2-snd .on{display:none}.nf2-snd[aria-pressed="true"] .on{display:inline}.nf2-snd[aria-pressed="true"] .off{display:none}
+@media(max-width:600px){.nf2-promo{padding:124px 16px 0;margin-bottom:-90px}.nf2-promo-box{border-radius:14px}.nf2-snd{right:10px;bottom:10px;padding:8px 12px 8px 10px;font-size:13px}}
+</style>
+<div class="nf2-promo">
+  <div class="nf2-promo-box">
+    <video id="nf2-promo-v" src="/files/promo.mp4" poster="/files/promo.webp" autoplay muted loop playsinline preload="metadata" aria-label="Video de presentación de NeuroFlix"></video>
+    <button class="nf2-snd" type="button" id="nf2-snd" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path class="off" d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="on" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>Activar sonido</span></button>
+  </div>
+</div>
+<script>
+(function(){var v=document.getElementById('nf2-promo-v'),b=document.getElementById('nf2-snd');if(!v||!b)return;
+b.addEventListener('click',function(){if(v.muted){v.muted=false;v.currentTime=0;var p=v.play();if(p&&p.catch)p.catch(function(){});b.setAttribute('aria-pressed','true');b.querySelector('span').textContent='Silenciar';}else{v.muted=true;b.setAttribute('aria-pressed','false');b.querySelector('span').textContent='Activar sonido';}});
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause();}})();
+</script>
+
 <section class="hero">
     <div class="hero-content"><a href="#" class="hero-badge">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
