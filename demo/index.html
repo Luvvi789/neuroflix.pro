@@ -5587,7 +5587,7 @@
           <video aria-hidden="true" muted loop playsinline preload="none" poster="/files/ej/m1.webp" data-src="/files/ej/m1a.mp4"></video>
           <span class="nf2-tag alt">Música</span>
           <button class="nf2-play" type="button" id="nf2-play" aria-label="Escuchar un fragmento de una canción creada en NeuroFlix" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z" fill="currentColor"/><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg><span>Escuchar</span></button>
-          <audio id="nf2-audio" preload="none" src="/files/ej/m1.m4a#t=40"></audio>
+          <audio id="nf2-audio" preload="none" src="/files/ej/m1.m4a#t=67"></audio>
           <h3>Canciones con tu letra</h3>
           <p>Con letra o instrumentales, en el estilo que describas.</p>
         </div>
@@ -5890,7 +5890,7 @@ window.NF_EJEMPLOS = [
  {
   "titulo": "Rock garage con letra",
   "tipo": "Música",
-  "src": "/files/ej/m1.m4a",
+  "src": "/files/ej/m1.m4a#t=67",
   "thumb": "/files/ej/m1-s.webp",
   "cover": "/files/ej/m1.webp",
   "ar": "1/1",
@@ -6030,7 +6030,7 @@ window.NF_EJEMPLOS = [
   var E = window.NF_EJEMPLOS, dlg = document.getElementById('nfv'); if (!dlg || !dlg.showModal) return;
   var media = document.getElementById('nfv-media'), ttl = document.getElementById('nfv-t'), pr = document.getElementById('nfv-prompt'),
       dl = document.getElementById('nfv-dl'), refs = document.getElementById('nfv-refs'), cp = document.getElementById('nfv-copy');
-  var esVideo = function(s){ return /\.(mp4|webm)(\?|$)/i.test(s || ''); }, esAudio = function(s){ return /\.(m4a|mp3|aac|ogg)(\?|$)/i.test(s || ''); };
+  var esVideo = function(s){ return /\.(mp4|webm)(\?|$)/i.test(s || ''); }, esAudio = function(s){ return /\.(m4a|mp3|aac|ogg)(\?|#|$)/i.test(s || ''); };
   function abrir(e, arte){
     ttl.textContent = e.titulo; pr.textContent = e.prompt || ''; var conP = !!e.prompt, nota = document.getElementById('nfv-nota'); document.getElementById('nfv-pbox').hidden = !conP; document.getElementById('nfv-usar').style.display = conP ? '' : 'none'; nota.hidden = !e.nota; nota.textContent = e.nota || ''; cp.textContent = 'Copiar'; var h = document.getElementById('nfv-hint'); if (h) h.textContent = '';
     media.textContent = '';
@@ -6074,7 +6074,7 @@ window.NF_EJEMPLOS = [
     pb.addEventListener('click', function(){ if (pa.paused) { var pr = pa.play(); if (pr && pr.catch) pr.catch(function(){}); } else pa.pause(); });
     pa.addEventListener('play', function(){ pb.setAttribute('aria-pressed','true'); pb.querySelector('span').textContent = 'Pausar'; });
     pa.addEventListener('pause', function(){ pb.setAttribute('aria-pressed','false'); pb.querySelector('span').textContent = 'Escuchar'; });
-    pa.addEventListener('timeupdate', function(){ if (pa.currentTime > 75) { pa.pause(); pa.currentTime = 40; } });
+    pa.addEventListener('timeupdate', function(){ if (pa.currentTime > 102) { pa.pause(); pa.currentTime = 67; } });
   }
   document.getElementById('nfv-x').addEventListener('click', cerrar);
   document.getElementById('nfv-cta').addEventListener('click', cerrar);
