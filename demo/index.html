@@ -5293,6 +5293,19 @@
 .nf2-t-m{grid-column:span 4}
 .nf2-tag{position:absolute;top:16px;left:16px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);background:var(--acc2);border-radius:999px;padding:5px 10px}
 .nf2-tag.alt{color:var(--txt);background:rgba(3,0,20,.6);border:1px solid var(--line2);backdrop-filter:blur(6px)}
+.nf2-tile.m:after{background:linear-gradient(180deg,rgba(8,4,30,0) 22%,rgba(8,4,30,.5) 52%,rgba(8,4,30,.9) 100%)}
+.nf2-t-xl.m:after{background:linear-gradient(180deg,rgba(8,4,30,0) 30%,rgba(8,4,30,.55) 55%,rgba(8,4,30,.92) 100%),linear-gradient(90deg,rgba(8,4,30,.35),rgba(8,4,30,0) 60%)}
+.nf2-phones{position:absolute;top:18px;right:18px;bottom:0;display:flex;gap:12px;z-index:-1;pointer-events:none}
+.nf2-tile .nf2-phones video{position:relative;inset:auto;z-index:auto;height:100%;width:auto;aspect-ratio:3/4;border-radius:16px 16px 0 0;border:1px solid rgba(255,255,255,.4);border-bottom:0;object-fit:cover;box-shadow:0 20px 50px -20px rgba(10,5,40,.8)}
+.nf2-tile .nf2-phones video+video{margin-top:34px}
+.nf2-play{position:absolute;top:16px;right:16px;display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:9px 16px 9px 12px;background:#fff;color:#120a33;font:inherit;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 10px 30px -10px rgba(10,5,40,.7)}
+.nf2-play:hover{background:#efe9ff}.nf2-play:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.nf2-play .i-pause{display:none}.nf2-play[aria-pressed="true"] .i-pause{display:inline}.nf2-play[aria-pressed="true"] .i-play{display:none}
+.nf2-chat{position:absolute;top:16px;right:16px;left:104px;display:flex;flex-direction:column;gap:8px;font-size:12.5px;line-height:1.4;z-index:-1}
+.nf2-chat div{border-radius:14px;padding:9px 12px;max-width:92%}
+.nf2-chat .me{align-self:flex-end;background:#fff;color:#120a33;font-weight:600}
+.nf2-chat .ia{align-self:flex-start;background:rgba(18,10,51,.62);border:1px solid rgba(255,255,255,.22);color:#fff;backdrop-filter:blur(6px)}
+@media(max-width:700px){.nf2-tile .nf2-phones video+video{display:none}.nf2-phones{right:14px}}
 .nf2-tile h3{font-family:"Archivo","Inter V",system-ui,sans-serif;font-weight:800;font-stretch:108%;text-transform:uppercase;letter-spacing:-.01em;font-size:22px;line-height:1.05;margin:0 0 6px}
 .nf2-t-xl h3,.nf2-t-l h3{font-size:30px}
 .nf2-tile p{color:#cfc8e6;font-size:14.5px;line-height:1.45;margin:0;max-width:44ch}
@@ -5556,24 +5569,30 @@
         <a class="nf2-link" href="#precio">Ver planes →</a>
       </div>
       <div class="nf2-grid">
-        <a class="nf2-tile nf2-t-xl a1" href="#ejemplos" id="video" data-filtro="Video">
+        <a class="nf2-tile m nf2-t-xl a1" href="#ejemplos" id="video" data-filtro="Video">
+          <div class="nf2-phones" aria-hidden="true"><video aria-hidden="true" muted loop playsinline preload="none" poster="/files/ej/v1.webp" data-src="/files/ej/v1.mp4"></video><video aria-hidden="true" muted loop playsinline preload="none" poster="/files/ej/v3.webp" data-src="/files/ej/v3.mp4"></video></div>
           <span class="nf2-tag">Lo más usado</span>
           <h3>Videos para TikTok y Reels</h3>
           <p>Escribe una idea y recibe un clip vertical con imagen y sonido, listo para publicar.</p>
           <div class="nf2-specs"><span>8 s por clip</span><span>720p · 1080p</span><span>Vertical y horizontal</span></div>
         </a>
-        <a class="nf2-tile nf2-t-l a4" href="#ejemplos" id="anuncios" data-filtro="Anuncio">
+        <a class="nf2-tile m nf2-t-l a4" href="#ejemplos" id="anuncios" data-filtro="Anuncio">
+          <video aria-hidden="true" muted loop playsinline preload="none" poster="/files/ej/v4.webp" data-src="/files/ej/v4.mp4"></video>
           <span class="nf2-tag alt">Anuncios</span>
           <h3>Anuncios para tu negocio</h3>
           <p>Fotos y videos de producto para vender más en redes, sin estudio ni fotógrafo.</p>
           <div class="nf2-specs"><span>Foto de producto</span><span>Video publicitario</span></div>
         </a>
-        <a class="nf2-tile nf2-t-m a5" href="#ejemplos" id="musica" data-filtro="Música">
+        <div class="nf2-tile nf2-t-m a5" id="musica">
+          <img class="nf2-media" src="/files/ej/m1.webp" alt="" loading="lazy" decoding="async">
           <span class="nf2-tag alt">Música</span>
+          <button class="nf2-play" type="button" id="nf2-play" aria-label="Escuchar un fragmento de una canción creada en NeuroFlix" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z" fill="currentColor"/><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg><span>Escuchar</span></button>
+          <audio id="nf2-audio" preload="none" src="/files/ej/m1.m4a#t=40"></audio>
           <h3>Canciones con tu letra</h3>
           <p>Con letra o instrumentales, en el estilo que describas.</p>
-        </a>
-        <a class="nf2-tile nf2-t-m a2" href="#ejemplos" id="imagen" data-filtro="Imagen">
+        </div>
+        <a class="nf2-tile m nf2-t-m a2" href="#ejemplos" id="imagen" data-filtro="Imagen">
+          <img class="nf2-media" src="/files/ej/e5.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 22%">
           <span class="nf2-tag alt">Imagen</span>
           <h3>Imágenes y diseños</h3>
           <p>Crea fotos y diseños, o guíalos con hasta 3 imágenes tuyas.</p>
@@ -5583,12 +5602,14 @@
           <h3>Tu personaje en cada escena</h3>
           <p>Guarda un personaje y úsalo igual en todos tus videos.</p>
         </a>
-        <a class="nf2-tile nf2-t-m a6" href="#ejemplos" data-filtro="Historia">
+        <a class="nf2-tile m nf2-t-m a6" href="#ejemplos" data-filtro="Historia">
+          <video aria-hidden="true" muted loop playsinline preload="none" poster="/files/ej/v5.webp" data-src="/files/ej/v5.mp4"></video>
           <span class="nf2-tag alt">Historias</span>
           <h3>Historias por escenas</h3>
           <p>Arma un video de varias escenas y recíbelo unido.</p>
         </a>
         <a class="nf2-tile nf2-t-m a7" href="#precio">
+          <div class="nf2-chat" aria-hidden="true"><div class="me">Guion de 30 s para vender mi café</div><div class="ia"><b>Gancho:</b> “¿Tu café puede saber a vacaciones?”</div></div>
           <span class="nf2-tag alt">Texto</span>
           <h3>Guiones e ideas</h3>
           <p>Un asistente de IA para escribir guiones, anuncios y textos.</p>
@@ -5611,10 +5632,10 @@
     </div>
     <div class="nf2-strip" aria-label="Ejemplos de creaciones">
       <div class="nf2-track">
-        <div class="nf2-shot"><span>Video</span></div><div class="nf2-shot"><span>Imagen</span></div><div class="nf2-shot w"><span>Video</span></div><div class="nf2-shot"><span>Imagen</span></div><div class="nf2-shot"><span>Video</span></div><div class="nf2-shot"><span>Imagen</span></div><div class="nf2-shot"><span>Imagen</span></div><div class="nf2-shot w"><span>Video</span></div><div class="nf2-shot"><span>Imagen</span></div><div class="nf2-shot"><span>Video</span></div><div class="nf2-shot"><span>Imagen</span></div><div class="nf2-shot"><span>Imagen</span></div>
+        <div class="nf2-shot"><span>Video</span></div><div class="nf2-shot"><span>Imagen</span></div><div class="nf2-shot w"><span>Video</span></div><div class="nf2-shot"><span>Imagen</span></div><div class="nf2-shot"><span>Música</span></div><div class="nf2-shot"><span>Video</span></div><div class="nf2-shot"><span>Imagen</span></div><div class="nf2-shot"><span>Imagen</span></div><div class="nf2-shot w"><span>Video</span></div><div class="nf2-shot"><span>Imagen</span></div><div class="nf2-shot"><span>Video</span></div><div class="nf2-shot"><span>Imagen</span></div><div class="nf2-shot"><span>Imagen</span></div>
       </div>
       <div class="nf2-track" aria-hidden="true">
-        <div class="nf2-shot"><span>Video</span></div><div class="nf2-shot"><span>Imagen</span></div><div class="nf2-shot w"><span>Video</span></div><div class="nf2-shot"><span>Imagen</span></div><div class="nf2-shot"><span>Video</span></div><div class="nf2-shot"><span>Imagen</span></div><div class="nf2-shot"><span>Imagen</span></div><div class="nf2-shot w"><span>Video</span></div><div class="nf2-shot"><span>Imagen</span></div><div class="nf2-shot"><span>Video</span></div><div class="nf2-shot"><span>Imagen</span></div><div class="nf2-shot"><span>Imagen</span></div>
+        <div class="nf2-shot"><span>Video</span></div><div class="nf2-shot"><span>Imagen</span></div><div class="nf2-shot w"><span>Video</span></div><div class="nf2-shot"><span>Imagen</span></div><div class="nf2-shot"><span>Música</span></div><div class="nf2-shot"><span>Video</span></div><div class="nf2-shot"><span>Imagen</span></div><div class="nf2-shot"><span>Imagen</span></div><div class="nf2-shot w"><span>Video</span></div><div class="nf2-shot"><span>Imagen</span></div><div class="nf2-shot"><span>Video</span></div><div class="nf2-shot"><span>Imagen</span></div><div class="nf2-shot"><span>Imagen</span></div>
       </div>
     </div>
   </section>
@@ -5741,6 +5762,9 @@ tabs.forEach(function(t){t.addEventListener('click',function(){tabs.forEach(func
 .nfv-media{position:relative;background:#05021a;display:flex;align-items:center;justify-content:center;min-height:0;overflow:hidden}
 .nfv-media video,.nfv-media img{max-width:100%;max-height:100%;width:auto;height:auto;display:block;border:0;border-radius:0}
 .nfv-art{position:absolute;inset:0}
+.nfv-aud{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+.nfv-aud img{width:100%;height:100%;object-fit:cover;max-width:none;max-height:none}
+.nfv-aud audio{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);width:min(520px,88%)}
 .nfv-side{display:flex;flex-direction:column;gap:14px;padding:18px;overflow:auto;border-left:1px solid rgba(255,255,255,.14);min-height:0}
 .nfv-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .nfv-who{display:flex;align-items:center;gap:10px;min-width:0}
@@ -5861,6 +5885,21 @@ window.NF_EJEMPLOS = [
   }
  },
  {
+  "titulo": "Rock garage con letra",
+  "tipo": "Música",
+  "src": "/files/ej/m1.m4a",
+  "thumb": "/files/ej/m1-s.webp",
+  "cover": "/files/ej/m1.webp",
+  "ar": "1/1",
+  "prompt": "[0:00–0:40] * Production: Brittle, slacker-garage opening in a swinging 6/8 meter, tuned down a half-step. A raw acoustic guitar plucks a cascading arpeggio with audible finger squeaks and fret buzz, paired with a reedy, crying blues harmonica. The band violently slams into a wall of blown-out, over-saturated tube fuzz and clatter-heavy basement drums with dry, ringy room bounce. * Vocal: Unfiltered, slightly nasal female geek-punk vocal sitting right against a dynamic mic capsule. Delivered with awkward, uncalculated honesty—starting as a fragile, pitch-unstable murmur over the acoustic intro before straining into a cracked, full-throated chest belt on the fuzz drop.\n[0:40–1:15] * Production: A dense, abrasive '90s alt-rock chorus. Over-saturated fuzz guitars push the mix into natural tube-amp compression, backed by a thumping, plectrum-picked bass and sloshy, unquantized crash cymbals that drive the 6/8 swing with raw human friction. * Vocal: Intense, straining lead hook delivered with unpolished emotional grit. Backed by weird, high-register falsetto doubles that sound slightly off-pitch and raw—adding an awkward, eccentric indie-art charm rather than slick pop harmony.\n[1:15–1:50] * Production: Sparse, tense verse pullback. The heavy fuzz recedes into palm-muted, chugging guitar stabs layered over the clacking acoustic arpeggio, while the drum kit locks into a dry, woody kick-and-snare groove with loud room air and natural hi-hat velocity slips. * Vocal: Conversational, quirky sing-speak cadence. Casual, vulnerable, and slightly raspy, capturing authentic lip-smacks, uneven phrasing, and natural breath drops between lines.\n[1:50–2:25] * Production: Slacker-punk bridge section driven by grinding low-register distortion. Squealing harmonica feedback and chugging guitar power chords interlock with a thumping floor-tom march that subtly leans forward with human tension. * Vocal: Unhinged vocal escalation. Pushing from an awkward, rhythmic chant into a desperate, voice-cracking upper-register shout, flanked by raw gang-vocal responses that sound like friends yelling into a single room mic.\n[2:25–3:25] * Production: Peak garage-rock catharsis that collapses back into room acoustic space. Blown-out distortion guitars and thrashing cymbals lock in for a final noisy peak, before violently cutting away to leave just the fingerpicked acoustic guitar and feedback-drenched harmonica floating in amp hiss and open air. * Vocal: Raw, uninhibited vocal belts that fray into natural voice breaks, resolving into a quiet, exhausted exhale alongside the final ringing acoustic string.\n\nLyrics:\n[Verse 1]\nWe missed the last train home\nSpent the night outside\nYou said you'd never felt so far\nFrom the person you were inside\nI watched the morning break\nYou were laughing at my shoes\nI thought about the things we'd said\nAnd all the things we knew\n\n[Verse 2]\nYou kept on getting pissed up\nLike you belonged to someone else\nI never knew what you were thinking\nYou never really told me\nWe were getting older\nBut nothing seemed to change\nI thought that if we stayed awhile\nWe might get back again\n\n[Chorus]\nThere's nothing left to prove\nNothing left to say\nWe could spend another lifetime\nTrying to explain\nI don't know where you go\nWhen you don't come home\nBut I know that I was there\nAnd you weren't alone\n\n[Chorus]\nThere's nothing left to prove\nNothing left to say\nWe could spend another lifetime\nTrying to explain\nI don't know where you go\nWhen you don't come home\nBut I know that I was there\nAnd you weren't alone\n\n[Outro]\nI still hear your voice\nIn the things I do\nI still hear your voice\nWhen I think of you",
+  "detalles": {
+   "Tipo": "Canción con letra",
+   "Estilo": "Rock garage · años 90",
+   "Voz": "Femenina",
+   "Duración": "3:01"
+  }
+ },
+ {
   "titulo": "Lata de bebida",
   "tipo": "Video",
   "src": "/files/ej/v2.mp4",
@@ -5972,13 +6011,14 @@ window.NF_EJEMPLOS = [
   var E = window.NF_EJEMPLOS, dlg = document.getElementById('nfv'); if (!dlg || !dlg.showModal) return;
   var media = document.getElementById('nfv-media'), ttl = document.getElementById('nfv-t'), pr = document.getElementById('nfv-prompt'),
       dl = document.getElementById('nfv-dl'), refs = document.getElementById('nfv-refs'), cp = document.getElementById('nfv-copy');
-  var esVideo = function(s){ return /\.(mp4|webm)(\?|$)/i.test(s || ''); };
+  var esVideo = function(s){ return /\.(mp4|webm)(\?|$)/i.test(s || ''); }, esAudio = function(s){ return /\.(m4a|mp3|aac|ogg)(\?|$)/i.test(s || ''); };
   function abrir(e, arte){
     ttl.textContent = e.titulo; pr.textContent = e.prompt || ''; var conP = !!e.prompt, nota = document.getElementById('nfv-nota'); document.getElementById('nfv-pbox').hidden = !conP; document.getElementById('nfv-usar').style.display = conP ? '' : 'none'; nota.hidden = !e.nota; nota.textContent = e.nota || ''; cp.textContent = 'Copiar'; var h = document.getElementById('nfv-hint'); if (h) h.textContent = '';
     media.textContent = '';
     if (e.src) {
       var el;
-      if (esVideo(e.src)) { el = document.createElement('video'); el.src = e.src; el.controls = true; el.autoplay = true; el.loop = true; el.muted = true; el.playsInline = true; if (e.thumb) el.poster = e.thumb; }
+      if (esAudio(e.src)) { el = document.createElement('div'); el.className = 'nfv-aud'; var cv = document.createElement('img'); cv.src = e.cover || e.thumb; cv.alt = ''; var au = document.createElement('audio'); au.src = e.src; au.controls = true; au.autoplay = true; el.appendChild(cv); el.appendChild(au); }
+      else if (esVideo(e.src)) { el = document.createElement('video'); el.src = e.src; el.controls = true; el.autoplay = true; el.loop = true; el.muted = true; el.playsInline = true; if (e.thumb) el.poster = e.thumb; }
       else { el = document.createElement('img'); el.src = e.src; el.alt = e.titulo; }
       media.appendChild(el);
     } else { var a = document.createElement('div'); a.className = 'nfv-art ' + arte; a.style.background = 'var(--art)'; media.appendChild(a); }
@@ -5988,7 +6028,7 @@ window.NF_EJEMPLOS = [
     Object.keys(e.detalles || {}).forEach(function(k){ var dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = k; dd.textContent = e.detalles[k]; dl.appendChild(dt); dl.appendChild(dd); });
     dlg.showModal();
   }
-  function cerrar(){ var v = media.querySelector('video'); if (v) v.pause(); dlg.close(); }
+  function cerrar(){ var v = media.querySelector('video,audio'); if (v) v.pause(); dlg.close(); }
   var vids = [];
   document.querySelectorAll('.nf2-track').forEach(function(track){
     var oculta = track.getAttribute('aria-hidden') === 'true';
@@ -5998,16 +6038,24 @@ window.NF_EJEMPLOS = [
       // Miniatura: si hay archivo, reemplaza el color de muestra
       if (e.ar) shot.style.setProperty('--ar', e.ar);
       var lab = shot.querySelector('span'); if (lab) lab.textContent = e.tipo;
-      if (e.src) { var m; if (esVideo(e.src)) { m = document.createElement('video'); m.muted = true; m.loop = true; m.playsInline = true; m.preload = 'none'; m.poster = e.thumb || ''; m.setAttribute('data-src', e.src); vids.push(m); } else { m = document.createElement('img'); m.src = e.thumb || e.src; m.alt = ''; m.loading = 'lazy'; m.decoding = 'async'; } shot.insertBefore(m, shot.firstChild); }
+      if (e.src) { var m; if (esAudio(e.src)) { m = document.createElement('img'); m.src = e.thumb; m.alt = ''; m.loading = 'lazy'; } else if (esVideo(e.src)) { m = document.createElement('video'); m.muted = true; m.loop = true; m.playsInline = true; m.preload = 'none'; m.poster = e.thumb || ''; m.setAttribute('data-src', e.src); vids.push(m); } else { m = document.createElement('img'); m.src = e.thumb || e.src; m.alt = ''; m.loading = 'lazy'; m.decoding = 'async'; } shot.insertBefore(m, shot.firstChild); }
       shot.setAttribute('role', 'button'); shot.setAttribute('tabindex', oculta ? '-1' : '0'); shot.setAttribute('aria-label', 'Ver ejemplo: ' + e.titulo);
       shot.addEventListener('click', function(){ abrir(e, arte); });
       shot.addEventListener('keydown', function(ev){ if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); abrir(e, arte); } });
     });
   });
+  document.querySelectorAll('.nf2-tile video[data-src]').forEach(function(v){ vids.push(v); });
   var quieto = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   if ('IntersectionObserver' in window && !quieto) {
     var io = new IntersectionObserver(function(es){ es.forEach(function(x){ var v = x.target; if (x.isIntersecting) { if (!v.src) v.src = v.getAttribute('data-src'); var p = v.play(); if (p && p.catch) p.catch(function(){}); } else if (v.src) v.pause(); }); }, { rootMargin: '120px' });
     vids.forEach(function(v){ io.observe(v); });
+  }
+  var pb = document.getElementById('nf2-play'), pa = document.getElementById('nf2-audio');
+  if (pb && pa) {
+    pb.addEventListener('click', function(){ if (pa.paused) { var pr = pa.play(); if (pr && pr.catch) pr.catch(function(){}); } else pa.pause(); });
+    pa.addEventListener('play', function(){ pb.setAttribute('aria-pressed','true'); pb.querySelector('span').textContent = 'Pausar'; });
+    pa.addEventListener('pause', function(){ pb.setAttribute('aria-pressed','false'); pb.querySelector('span').textContent = 'Escuchar'; });
+    pa.addEventListener('timeupdate', function(){ if (pa.currentTime > 75) { pa.pause(); pa.currentTime = 40; } });
   }
   document.getElementById('nfv-x').addEventListener('click', cerrar);
   document.getElementById('nfv-cta').addEventListener('click', cerrar);
