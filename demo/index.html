@@ -5583,8 +5583,8 @@
           <p>Fotos y videos de producto para vender más en redes, sin estudio ni fotógrafo.</p>
           <div class="nf2-specs"><span>Foto de producto</span><span>Video publicitario</span></div>
         </a>
-        <div class="nf2-tile nf2-t-m a5" id="musica">
-          <img class="nf2-media" src="/files/ej/m1.webp" alt="" loading="lazy" decoding="async">
+        <div class="nf2-tile m nf2-t-m" id="musica">
+          <video aria-hidden="true" muted loop playsinline preload="none" poster="/files/ej/m1.webp" data-src="/files/ej/m1a.mp4"></video>
           <span class="nf2-tag alt">Música</span>
           <button class="nf2-play" type="button" id="nf2-play" aria-label="Escuchar un fragmento de una canción creada en NeuroFlix" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z" fill="currentColor"/><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg><span>Escuchar</span></button>
           <audio id="nf2-audio" preload="none" src="/files/ej/m1.m4a#t=40"></audio>
@@ -5766,7 +5766,7 @@ tabs.forEach(function(t){t.addEventListener('click',function(){tabs.forEach(func
 .nf2-pl:after{content:"";position:absolute;left:26px;top:20px;border-style:solid;border-width:12px 0 12px 19px;border-color:transparent transparent transparent #120a33}
 .nf2-shot:hover .nf2-pl{transform:scale(1.1)}
 .nfv-aud{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center}
-.nfv-aud img{width:100%;height:100%;object-fit:cover;max-width:none;max-height:none}
+.nfv-aud img,.nfv-aud video{width:100%;height:100%;object-fit:cover;max-width:none;max-height:none}
 .nfv-aud audio{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);width:min(520px,88%)}
 .nfv-side{display:flex;flex-direction:column;gap:14px;padding:18px;overflow:auto;border-left:1px solid rgba(255,255,255,.14);min-height:0}
 .nfv-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -5900,7 +5900,8 @@ window.NF_EJEMPLOS = [
    "Estilo": "Rock garage · años 90",
    "Voz": "Femenina",
    "Duración": "3:01"
-  }
+  },
+  "anim": "/files/ej/m1a.mp4"
  },
  {
   "titulo": "Lata de bebida",
@@ -6035,7 +6036,7 @@ window.NF_EJEMPLOS = [
     media.textContent = '';
     if (e.src) {
       var el;
-      if (esAudio(e.src)) { el = document.createElement('div'); el.className = 'nfv-aud'; var cv = document.createElement('img'); cv.src = e.cover || e.thumb; cv.alt = ''; var au = document.createElement('audio'); au.src = e.src; au.controls = true; au.autoplay = true; el.appendChild(cv); el.appendChild(au); }
+      if (esAudio(e.src)) { el = document.createElement('div'); el.className = 'nfv-aud'; var cv; if (e.anim) { cv = document.createElement('video'); cv.src = e.anim; cv.muted = true; cv.loop = true; cv.autoplay = true; cv.playsInline = true; cv.poster = e.cover || e.thumb; } else { cv = document.createElement('img'); cv.src = e.cover || e.thumb; cv.alt = ''; } var au = document.createElement('audio'); au.src = e.src; au.controls = true; au.autoplay = true; el.appendChild(cv); el.appendChild(au); }
       else if (esVideo(e.src)) { el = document.createElement('video'); el.src = e.src; el.controls = true; el.autoplay = true; el.loop = true; el.muted = true; el.playsInline = true; if (e.thumb) el.poster = e.thumb; }
       else { el = document.createElement('img'); el.src = e.src; el.alt = e.titulo; }
       media.appendChild(el);
@@ -6056,7 +6057,7 @@ window.NF_EJEMPLOS = [
       // Miniatura: si hay archivo, reemplaza el color de muestra
       if (e.ar) shot.style.setProperty('--ar', e.ar);
       var lab = shot.querySelector('span'); if (lab) lab.textContent = e.tipo;
-      if (e.src) { var m; if (esAudio(e.src)) { m = document.createElement('img'); m.src = e.thumb; m.alt = ''; m.loading = 'lazy'; var pl = document.createElement('i'); pl.className = 'nf2-pl'; pl.setAttribute('aria-hidden','true'); shot.appendChild(pl); } else if (esVideo(e.src)) { m = document.createElement('video'); m.muted = true; m.loop = true; m.playsInline = true; m.preload = 'none'; m.poster = e.thumb || ''; m.setAttribute('data-src', e.src); vids.push(m); } else { m = document.createElement('img'); m.src = e.thumb || e.src; m.alt = ''; m.loading = 'lazy'; m.decoding = 'async'; } shot.insertBefore(m, shot.firstChild); }
+      if (e.src) { var m; if (esAudio(e.src)) { if (e.anim) { m = document.createElement('video'); m.muted = true; m.loop = true; m.playsInline = true; m.preload = 'none'; m.poster = e.thumb; m.setAttribute('data-src', e.anim); vids.push(m); } else { m = document.createElement('img'); m.src = e.thumb; m.alt = ''; m.loading = 'lazy'; } var pl = document.createElement('i'); pl.className = 'nf2-pl'; pl.setAttribute('aria-hidden','true'); shot.appendChild(pl); } else if (esVideo(e.src)) { m = document.createElement('video'); m.muted = true; m.loop = true; m.playsInline = true; m.preload = 'none'; m.poster = e.thumb || ''; m.setAttribute('data-src', e.src); vids.push(m); } else { m = document.createElement('img'); m.src = e.thumb || e.src; m.alt = ''; m.loading = 'lazy'; m.decoding = 'async'; } shot.insertBefore(m, shot.firstChild); }
       shot.setAttribute('role', 'button'); shot.setAttribute('tabindex', oculta ? '-1' : '0'); shot.setAttribute('aria-label', 'Ver ejemplo: ' + e.titulo);
       shot.addEventListener('click', function(){ abrir(e, arte); });
       shot.addEventListener('keydown', function(ev){ if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); abrir(e, arte); } });
