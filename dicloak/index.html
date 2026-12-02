@@ -95,6 +95,8 @@ footer a{color:#7f7996}
 <li><a href="#basico">1. Si algo falla: 3 cosas rápidas</a></li>
 <li><a href="#cache">2. Limpiar la caché de un solo perfil</a></li>
 <li><a href="#errores">3. Errores comunes al abrir un perfil</a></li>
+<li><a href="#firewall">&rarr; Windows pregunta si permitir redes públicas y privadas</a></li>
+<li><a href="#login">&rarr; No me deja iniciar sesión</a></li>
 <li><a href="#antivirus">4. Permitir DICloak en el antivirus</a></li>
 <li><a href="#requisitos">5. Requisitos de tu computadora</a></li>
 </ul>
@@ -114,7 +116,7 @@ footer a{color:#7f7996}
 
 <div class="step">
 <div class="head"><div class="num">3</div><h2>Usa la última versión de DICloak</h2></div>
-<p>Si DICloak te avisa que hay una actualización, instálala. Varios errores (por ejemplo <span class="err">No kernel selected</span>) aparecen solo por tener una versión vieja. Si no se actualiza solo, descarga la última versión desde <b>dicloak.com</b> e instálala encima.</p>
+<p>Necesitas la versión <b>V3.0.11 o superior</b>: con una versión más vieja <b>no te deja iniciar sesión</b>. Mira tu versión arriba a la izquierda de la ventana de DICloak (dice algo como <code>V3.0.11</code>). Si es menor, cierra DICloak del todo, descarga la última versión desde <b>dicloak.com</b> e instálala encima. Varios errores (por ejemplo <span class="err">No kernel selected</span>) también aparecen solo por tener una versión vieja.</p>
 </div>
 
 <div class="sec" id="cache">2 · Limpiar la caché de un solo perfil</div>
@@ -152,6 +154,26 @@ footer a{color:#7f7996}
 
 <div class="sec" id="errores">3 · Errores al abrir un perfil</div>
 <p style="color:#a8a2bd;font-size:15px;margin:-4px 0 14px">Busca el mensaje que te sale (o el más parecido) y sigue los pasos de ese recuadro. Para encontrarlo rápido usa <b>Ctrl + F</b> (en Mac, <b>Cmd + F</b>) y escribe una palabra del error.</p>
+
+<div class="step errcard" id="firewall">
+<div class="errhead"><h2>Windows pregunta: “¿Deseja permitir que redes públicas e privadas acessem este aplicativo?”</h2></div>
+<p>Es un aviso normal del <b>Firewall de Windows</b> (en español: “¿Quieres permitir que las redes públicas y privadas accedan a esta aplicación?”). Aparece cuando instalas o actualizas DICloak, o cuando te conectas a una red nueva (otro Wi-Fi o cable de red).</p>
+<ol>
+<li>Revisa que diga <b>DICloak</b> y que el proveedor sea <b>DICloak</b>.</li>
+<li>Pulsa <b>siempre “Permitir”</b>. Si Windows te pide la contraseña de la computadora, ingrésala.</li>
+</ol>
+<p class="nota" style="margin-left:0">Si pulsaste “Cancelar”, DICloak puede fallar (perfiles que no abren, errores de proxy o de conexión). Para arreglarlo: Inicio &rarr; escribe <b>Firewall de Windows Defender</b> &rarr; <b>Permitir una aplicación a través del Firewall</b> &rarr; <b>Cambiar la configuración</b> &rarr; busca DICloak y marca <b>Privada</b> y <b>Pública</b> &rarr; Aceptar.</p>
+</div>
+
+<div class="step errcard" id="login">
+<div class="errhead"><h2>No me deja iniciar sesión</h2></div>
+<ol>
+<li><b>Revisa tu versión:</b> arriba a la izquierda de la ventana tiene que decir <b>V3.0.11 o superior</b>. Si no, actualiza DICloak desde <b>dicloak.com</b> (<a href="#basico" style="color:#c3aeff">ver paso 3</a>).</li>
+<li><b>Usa el usuario de DICloak que te enviamos</b>, no tu correo ni la contraseña con la que pagaste. Escríbelo tal cual, sin espacios.</li>
+<li>Si te aparece el aviso del Firewall de Windows, pulsa <b>Permitir</b> (<a href="#firewall" style="color:#c3aeff">ver arriba</a>).</li>
+<li>Si sigue sin entrar, mándanos por WhatsApp una captura de la pantalla de inicio de sesión con el mensaje que te sale.</li>
+</ol>
+</div>
 
 <div class="step errcard" id="nada">
 <div class="errhead"><h2>Pulso “Abrir” y no pasa nada</h2></div>
