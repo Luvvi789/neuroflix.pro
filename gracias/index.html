@@ -104,6 +104,11 @@
   .enlaces b { font-weight: 600; }
   .enlaces span { color: var(--tenue); font-size: 14px; }
 
+  .aviso-fw { border: 1px solid rgba(186, 156, 255, .3); background: linear-gradient(180deg, rgba(168, 127, 255, .08), rgba(168, 127, 255, .02)); border-radius: 16px; padding: 20px; }
+  .aviso-fw strong { color: var(--texto); }
+  .aviso-fw img { width: 100%; max-width: 420px; height: auto; border-radius: 12px; border: 1px solid var(--borde); justify-self: center; }
+  .aviso-fw a { color: var(--lila); }
+  .aviso-fw a:focus-visible { outline: 2px solid var(--lila); outline-offset: 2px; }
   .ayuda {
     text-align: center; display: grid; gap: 6px; justify-items: center;
     padding: 20px; border-radius: 16px; border: 1px dashed rgba(255, 255, 255, .16);
@@ -155,9 +160,17 @@
     </div>
   </section>
 
+  <section class="aviso-fw">
+    <h2>Cuando abras DICloak, pulsa siempre “Permitir”</h2>
+    <p>La primera vez, Windows puede preguntar si permites <strong>DICloak</strong> o <strong>GinsBrowser</strong> (el navegador de DICloak). Es un aviso normal del Firewall: pulsa <strong>“Permitir”</strong> para que las herramientas abran bien.</p>
+    <img src="/dicloak/firewall-ginsbrowser.jpg" alt="Aviso del Firewall de Windows preguntando si permitir GinsBrowser, con los botones Permitir y Cancelar" width="900" height="842" loading="lazy">
+    <p><a href="/dicloak#firewall">Ver la guía completa de DICloak</a></p>
+  </section>
+
   <section>
     <h2>Guías rápidas</h2>
     <div class="enlaces">
+      <a href="/dicloak"><b>Si DICloak falla</b><span>Soluciones a los errores comunes</span></a>
       <a href="/veo"><b>Cómo usar Veo 3</b><span>Generar videos paso a paso</span></a>
       <a href="/chatgpt"><b>Cómo entrar a ChatGPT</b><span>Iniciar sesión en tu cuenta</span></a>
       <a href="https://chat.whatsapp.com/G5WzPRaAxquLJCkjrvpVjd" target="_blank" rel="noopener"><b>Comunidad de WhatsApp</b><span>Novedades y avisos del equipo</span></a>
