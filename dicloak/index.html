@@ -95,7 +95,7 @@ footer a{color:#7f7996}
 <li><a href="#basico">1. Si algo falla: 3 cosas rápidas</a></li>
 <li><a href="#cache">2. Limpiar la caché de un solo perfil</a></li>
 <li><a href="#errores">3. Errores comunes al abrir un perfil</a></li>
-<li><a href="#firewall">&rarr; Windows pregunta si permitir redes públicas y privadas</a></li>
+<li><a href="#firewall">&rarr; Windows pregunta si permitir DICloak o GinsBrowser</a></li>
 <li><a href="#login">&rarr; No me deja iniciar sesión</a></li>
 <li><a href="#antivirus">4. Permitir DICloak en el antivirus</a></li>
 <li><a href="#requisitos">5. Requisitos de tu computadora</a></li>
@@ -156,13 +156,19 @@ footer a{color:#7f7996}
 <p style="color:#a8a2bd;font-size:15px;margin:-4px 0 14px">Busca el mensaje que te sale (o el más parecido) y sigue los pasos de ese recuadro. Para encontrarlo rápido usa <b>Ctrl + F</b> (en Mac, <b>Cmd + F</b>) y escribe una palabra del error.</p>
 
 <div class="step errcard" id="firewall">
-<div class="errhead"><h2>Windows pregunta: “¿Deseja permitir que redes públicas e privadas acessem este aplicativo?”</h2></div>
-<p>Es un aviso normal del <b>Firewall de Windows</b> (en español: “¿Quieres permitir que las redes públicas y privadas accedan a esta aplicación?”). Aparece cuando instalas o actualizas DICloak, o cuando te conectas a una red nueva (otro Wi-Fi o cable de red).</p>
+<div class="errhead"><h2>Windows pregunta si permitir “DICloak” o “GinsBrowser”: pulsa siempre “Permitir”</h2></div>
+<p>Es un aviso normal del <b>Firewall de Windows</b>. Dice “Deseja permitir que redes públicas e privadas acessem este aplicativo?” (en español: “¿Quieres permitir que las redes públicas y privadas accedan a esta aplicación?”). Puede aparecer con dos nombres, y los dos son de DICloak:</p>
+<ul>
+<li><b>DICloak</b>: el programa principal. Sale al instalarlo o actualizarlo.</li>
+<li><b>GinsBrowser</b> (proveedor “The GinsBrowser Authors”): es el navegador que DICloak usa para abrir las herramientas. Sale la primera vez que abres un perfil, o después de una actualización.</li>
+</ul>
+<img alt="Aviso del Firewall de Windows preguntando si permitir GinsBrowser, con los botones Permitir y Cancelar" src="/dicloak/firewall-ginsbrowser.jpg" width="900" height="842" loading="lazy" style="max-width:460px;margin:10px 0">
 <ol>
-<li>Revisa que diga <b>DICloak</b> y que el proveedor sea <b>DICloak</b>.</li>
+<li>Revisa que el nombre sea <b>DICloak</b> o <b>GinsBrowser</b>.</li>
 <li>Pulsa <b>siempre “Permitir”</b>. Si Windows te pide la contraseña de la computadora, ingrésala.</li>
+<li>El aviso también puede volver a salir cuando te conectas a una red nueva (otro Wi-Fi o cable de red): vuelve a pulsar “Permitir”.</li>
 </ol>
-<p class="nota" style="margin-left:0">Si pulsaste “Cancelar”, DICloak puede fallar (perfiles que no abren, errores de proxy o de conexión). Para arreglarlo: Inicio &rarr; escribe <b>Firewall de Windows Defender</b> &rarr; <b>Permitir una aplicación a través del Firewall</b> &rarr; <b>Cambiar la configuración</b> &rarr; busca DICloak y marca <b>Privada</b> y <b>Pública</b> &rarr; Aceptar.</p>
+<p class="nota" style="margin-left:0">Si pulsaste “Cancelar” y después una herramienta no abre o da error de conexión, arréglalo así: Inicio &rarr; escribe <b>Firewall de Windows Defender</b> &rarr; <b>Permitir una aplicación a través del Firewall</b> &rarr; <b>Cambiar la configuración</b> &rarr; busca <b>DICloak</b> y <b>GinsBrowser</b> y marca <b>Privada</b> y <b>Pública</b> en los dos &rarr; Aceptar.</p>
 </div>
 
 <div class="step errcard" id="login">
