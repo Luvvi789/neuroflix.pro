@@ -84,6 +84,7 @@
     { "source": "/gemini3/:clave", "destination": "https://n8n-n8n.r4ojxc.easypanel.host/webhook/pagina-google3?key=:clave" },
     { "source": "/gemini3", "destination": "https://n8n-n8n.r4ojxc.easypanel.host/webhook/pagina-google3" },
     { "source": "/codigo", "destination": "https://n8n-n8n.r4ojxc.easypanel.host/webhook/codigo" },
+    { "source": "/codigo-magnific", "destination": "https://n8n-n8n.r4ojxc.easypanel.host/webhook/codigo-magnific" },
     { "source": "/registro", "destination": "https://n8n-n8n.r4ojxc.easypanel.host/webhook/afiliados" },
     { "source": "/activar", "destination": "https://n8n-n8n.r4ojxc.easypanel.host/webhook/prueba-gratis" },
     { "source": "/cripto", "destination": "https://n8n-n8n.r4ojxc.easypanel.host/webhook/cripto-5b8e2d" },
