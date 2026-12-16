@@ -15,6 +15,11 @@
   ],
   "rewrites": [
     {
+      "source": "/voz",
+      "has": [{ "type": "host", "value": "studio.neuroflix.pro" }],
+      "destination": "https://n8n-n8n.r4ojxc.easypanel.host/webhook/voz-30c33a1a"
+    },
+    {
       "source": "/(.*)",
       "has": [{ "type": "host", "value": "studio.neuroflix.pro" }, { "type": "query", "key": "clip" }],
       "destination": "/api/clip"
