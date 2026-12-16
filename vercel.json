@@ -1,6 +1,12 @@
 {
   "redirects": [
     {
+      "source": "/voz",
+      "has": [{ "type": "host", "value": "studio.neuroflix.pro" }],
+      "destination": "https://www.neuroflix.pro/voz",
+      "permanent": false
+    },
+    {
       "source": "/",
       "has": [{ "type": "host", "value": "studio.neuroflix.pro" }],
       "destination": "/app",
@@ -15,8 +21,13 @@
   ],
   "rewrites": [
     {
-      "source": "/voz",
-      "has": [{ "type": "host", "value": "studio.neuroflix.pro" }],
+      "source": "/entrar",
+      "has": [{ "type": "host", "value": "(voz|audio).neuroflix.pro" }],
+      "destination": "https://n8n-n8n.r4ojxc.easypanel.host/webhook/videos-9f3a71c2"
+    },
+    {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": "(voz|audio).neuroflix.pro" }],
       "destination": "https://n8n-n8n.r4ojxc.easypanel.host/webhook/voz-30c33a1a"
     },
     {
@@ -94,6 +105,8 @@
     { "source": "/activar", "destination": "https://n8n-n8n.r4ojxc.easypanel.host/webhook/prueba-gratis" },
     { "source": "/cripto", "destination": "https://n8n-n8n.r4ojxc.easypanel.host/webhook/cripto-5b8e2d" },
     { "source": "/cripto-admin", "destination": "https://n8n-n8n.r4ojxc.easypanel.host/webhook/cripto-5b8e2d?admin=1" },
-    { "source": "/finanzas", "destination": "https://n8n-n8n.r4ojxc.easypanel.host/webhook/finanzas-7b3e9d42" }
+    { "source": "/finanzas", "destination": "https://n8n-n8n.r4ojxc.easypanel.host/webhook/finanzas-7b3e9d42" },
+    { "source": "/voz/entrar", "destination": "https://n8n-n8n.r4ojxc.easypanel.host/webhook/videos-9f3a71c2" },
+    { "source": "/voz", "destination": "https://n8n-n8n.r4ojxc.easypanel.host/webhook/voz-30c33a1a" }
   ]
 }
