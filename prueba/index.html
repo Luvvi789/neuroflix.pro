@@ -4,106 +4,114 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Prueba NeuroFlix gratis 50 minutos</title>
-<meta name="description" content="Prueba gratis 50 minutos NeuroFlix: mas de 35 herramientas de IA premium en una sola cuenta. Sin tarjeta.">
+<meta name="description" content="Prueba NeuroFlix gratis 50 minutos: más de 35 herramientas de IA premium en una sola cuenta. Sin tarjeta.">
 <link rel="icon" href="../files/logo1.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800;125,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-@font-face { font-family: LaObrige; src: url(../files/LaObrige.otf); }
+:root{
+  --bg:#030014; --panel:#0b0722; --panel2:#120c2e; --line:rgba(201,182,255,.14); --line2:rgba(201,182,255,.26);
+  --txt:#f1eefb; --mut:#a39bbd; --dim:#6f6890; --acc:#9b7bff; --acc2:#c9b6ff; --blue:#6f8cff; --ok:#46d39a;
+  --grad:linear-gradient(95deg,#b48cff 0%,#8b7bff 45%,#6f8cff 100%);
+}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-font-smoothing:antialiased}
 html,body{overflow-x:hidden}
 body{
-  font-family:'Inter',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
-  background:#030014;color:#f4f0ff;line-height:1.6;
+  font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  background:var(--bg);color:var(--txt);line-height:1.6;
   background-image:
-    radial-gradient(60% 40% at 15% -5%, rgba(186,156,255,.20), transparent 60%),
-    radial-gradient(50% 35% at 90% 0%, rgba(229,156,255,.14), transparent 60%);
+    radial-gradient(55% 38% at 12% -6%, rgba(155,123,255,.24), transparent 62%),
+    radial-gradient(45% 32% at 92% 4%, rgba(111,140,255,.16), transparent 62%);
   background-repeat:no-repeat;
 }
 a{color:inherit}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:20px}
+.display{font-family:'Archivo','Inter',sans-serif;font-stretch:125%;font-weight:900;text-transform:uppercase;letter-spacing:-.005em;line-height:1.02}
 
-header{padding:22px 0;display:flex;align-items:center;justify-content:space-between;gap:16px}
-header img{height:34px;width:auto}
-.pill{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#cfb8ff;border:1px solid rgba(207,184,255,.28);border-radius:999px;padding:7px 14px;white-space:nowrap}
+/* header */
+header{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-block:14px}
+header img{height:64px;width:auto;display:block}
+.pill{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc2);border:1px solid var(--line2);border-radius:999px;padding:7px 14px;white-space:nowrap;background:rgba(155,123,255,.08)}
+@media(max-width:480px){header img{height:52px}.pill{font-size:10.5px;padding:6px 11px}}
 
-.hero{display:grid;grid-template-columns:1fr;gap:34px;padding:26px 0 10px}
-@media(min-width:900px){.hero{grid-template-columns:1.05fr .95fr;gap:52px;padding:44px 0 20px;align-items:start}}
-
-h1{font-family:LaObrige,'Inter',sans-serif;font-size:40px;line-height:1.08;letter-spacing:-.01em;margin-bottom:16px}
-h1 em{font-style:normal;background:linear-gradient(92deg,#e59cff,#ba9cff 45%,#9cb2ff);-webkit-background-clip:text;background-clip:text;color:transparent}
-@media(min-width:900px){h1{font-size:54px}}
-.lead{font-size:17px;color:#bfb6d8;max-width:34em}
-.lead b{color:#f4f0ff;font-weight:600}
-
-.checks{list-style:none;margin:24px 0 0;display:grid;gap:11px}
-.checks li{display:flex;gap:11px;align-items:flex-start;font-size:15px;color:#cfc6e2}
+/* hero */
+.hero{display:grid;gap:34px;padding-block:18px 8px}
+@media(min-width:940px){.hero{grid-template-columns:1fr 460px;gap:56px;align-items:start;padding-block:36px 20px}}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--acc2);margin-bottom:16px}
+.eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 12px var(--acc)}
+h1{font-size:clamp(36px,6.4vw,62px);margin-bottom:18px;text-wrap:balance}
+h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:17px;color:var(--mut);max-width:33em}
+.lead b{color:var(--txt);font-weight:600}
+.checks{list-style:none;display:grid;gap:10px;margin-top:22px}
+.checks li{display:flex;gap:11px;align-items:flex-start;font-size:15px;color:#cfc8e6}
 .checks svg{flex:none;margin-top:3px}
+.cats{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.cats span{font-size:13px;font-weight:500;color:var(--txt);border:1px solid var(--line2);background:rgba(255,255,255,.03);border-radius:999px;padding:7px 13px}
+.cats span i{font-style:normal;color:var(--acc2);margin-right:6px}
 
-.card{
-  background:rgba(255,255,255,.035);
-  border:1px solid rgba(207,184,255,.16);
-  border-radius:20px;padding:26px 22px;
-  box-shadow:0 24px 70px -30px rgba(186,156,255,.5);
-  backdrop-filter:blur(6px);
-}
-.card h2{font-size:20px;margin-bottom:6px;letter-spacing:-.01em}
-.card .note{font-size:13.5px;color:#9d94b8;margin-bottom:20px}
+/* card */
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line2);border-radius:22px;padding:8px;box-shadow:0 30px 80px -36px rgba(155,123,255,.6)}
+.step{border-radius:16px;padding:20px 18px}
+.step + .step{border-top:1px solid var(--line)}
+.step-h{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.num{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-weight:700;font-size:14px;color:#0a0618;background:var(--grad);transition:background .2s}
+.step h2{font-size:18px;font-weight:700;letter-spacing:-.01em}
+.step .note{font-size:14px;color:var(--mut)}
+.step .note b{color:var(--txt);font-weight:600}
+.dl{background:rgba(155,123,255,.07);border:1px solid var(--line2)}
+.dl.done .num{background:var(--ok)}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:15px 16px;border:none;border-radius:12px;cursor:pointer;font-family:inherit;font-size:16px;font-weight:700;text-decoration:none;transition:filter .15s,transform .12s}
+.btn:hover{filter:brightness(1.08)}
+.btn:active{transform:translateY(1px)}
+.btn:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--acc2);outline-offset:2px}
+.btn-dl{margin-top:14px;background:#fff;color:#0a0618}
+.btn-go{margin-top:22px;background:var(--grad);color:#0a0618}
+.which{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.which div{border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:12.5px;color:var(--mut);line-height:1.45}
+.which b{display:block;color:var(--txt);font-size:13px;font-weight:600;margin-bottom:2px}
+.dl-ok{display:none;margin-top:10px;font-size:13.5px;color:var(--ok);font-weight:500}
+.dl.done .dl-ok{display:block}
 
-label{display:block;font-size:12.5px;text-transform:uppercase;letter-spacing:.07em;color:#9d94b8;margin:16px 0 7px}
-input{
-  width:100%;padding:14px 15px;border-radius:12px;font-size:15.5px;font-family:inherit;
-  border:1px solid rgba(207,184,255,.2);background:rgba(3,0,20,.6);color:#fff;transition:border-color .15s,box-shadow .15s;
-}
-input::placeholder{color:#6d6486}
-input:focus{outline:none;border-color:#ba9cff;box-shadow:0 0 0 3px rgba(186,156,255,.16)}
-button{
-  width:100%;margin-top:24px;padding:16px;border:none;border-radius:12px;cursor:pointer;
-  font-family:inherit;font-size:16px;font-weight:700;color:#12002b;
-  background:linear-gradient(92deg,#e59cff,#ba9cff 55%,#9cb2ff);
-  transition:transform .12s,filter .15s;
-}
-button:hover{filter:brightness(1.07)}
-button:active{transform:translateY(1px)}
-.fineprint{font-size:12.5px;color:#7d7496;margin-top:14px;text-align:center}
+label{display:block;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);margin:16px 0 7px}
+input{width:100%;padding:14px 15px;border-radius:12px;font-size:16px;font-family:inherit;border:1px solid var(--line2);background:rgba(3,0,20,.65);color:#fff;transition:border-color .15s,box-shadow .15s}
+input::placeholder{color:#635b80}
+input:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px rgba(155,123,255,.18)}
+.hint{font-size:12.5px;color:var(--dim);margin-top:6px}
+.fine{font-size:12.5px;color:var(--dim);margin-top:12px;text-align:center}
 
-section{padding:56px 0}
-h2.sec{font-family:LaObrige,'Inter',sans-serif;font-size:30px;letter-spacing:-.01em;margin-bottom:10px}
-.sec-sub{color:#9d94b8;font-size:15.5px;margin-bottom:26px;max-width:46em}
-
-.video{
-  position:relative;width:100%;aspect-ratio:16/9;border-radius:18px;overflow:hidden;
-  border:1px solid rgba(207,184,255,.18);background:#0b0420;
-  box-shadow:0 30px 80px -40px rgba(186,156,255,.55);
-}
+/* sections */
+section{padding-block:64px 8px}
+.sec-h{font-size:clamp(26px,4vw,38px);margin-bottom:10px;text-wrap:balance}
+.sec-sub{color:var(--mut);font-size:16px;max-width:44em;margin-bottom:26px}
+.video{position:relative;width:100%;aspect-ratio:16/9;border-radius:20px;overflow:hidden;border:1px solid var(--line2);background:var(--panel);box-shadow:0 30px 80px -40px rgba(155,123,255,.6)}
 .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-
-.steps{list-style:none;counter-reset:s;display:grid;gap:14px;margin-top:26px}
+.steps{list-style:none;display:grid;gap:12px;margin-top:18px}
 @media(min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}}
-.steps li{
-  counter-increment:s;background:rgba(255,255,255,.03);border:1px solid rgba(207,184,255,.13);
-  border-radius:16px;padding:20px 18px;
-}
-.steps li::before{
-  content:counter(s);display:flex;align-items:center;justify-content:center;
-  width:30px;height:30px;border-radius:9px;margin-bottom:12px;font-weight:700;font-size:14px;color:#12002b;
-  background:linear-gradient(92deg,#e59cff,#9cb2ff);
-}
-.steps b{display:block;margin-bottom:4px;font-size:15.5px}
-.steps span{font-size:14px;color:#a79ec2}
+.steps li{background:rgba(255,255,255,.025);border:1px solid var(--line);border-radius:16px;padding:18px}
+.steps .num{margin-bottom:12px;color:#0a0618;font-size:14px}
+.steps b{display:block;font-size:15.5px;margin-bottom:4px}
+.steps span{font-size:14px;color:var(--mut)}
+.steps a{color:var(--acc2);font-weight:600}
 
-.faq{display:grid;gap:12px;margin-top:8px}
-details{background:rgba(255,255,255,.03);border:1px solid rgba(207,184,255,.13);border-radius:14px;padding:16px 18px}
-details[open]{border-color:rgba(186,156,255,.3)}
-summary{cursor:pointer;font-weight:600;font-size:15.5px;list-style:none}
+.faq{display:grid;gap:10px}
+details{background:rgba(255,255,255,.025);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+details[open]{border-color:var(--line2)}
+summary{cursor:pointer;font-weight:600;font-size:15.5px;list-style:none;display:flex;justify-content:space-between;gap:16px}
 summary::-webkit-details-marker{display:none}
-summary::after{content:'+';float:right;color:#ba9cff;font-size:19px;line-height:1}
-details[open] summary::after{content:'\2013'}
-details p{margin-top:10px;color:#a79ec2;font-size:14.5px}
+summary::after{content:"+";color:var(--acc2);font-size:20px;line-height:1}
+details[open] summary::after{content:"\2013"}
+details p{margin-top:10px;color:var(--mut);font-size:14.5px}
 
-footer{border-top:1px solid rgba(207,184,255,.12);padding:30px 0 46px;color:#6d6486;font-size:13px;text-align:center}
-footer a{color:#a79ec2;text-decoration:none}
+.final{margin-top:64px;border:1px solid var(--line2);border-radius:22px;padding:36px 22px;text-align:center;background:radial-gradient(70% 120% at 50% 0%,rgba(155,123,255,.22),transparent 70%),var(--panel)}
+.final p{color:var(--mut);margin:10px auto 22px;max-width:34em}
+.final .btn{max-width:340px;margin:0 auto;background:var(--grad);color:#0a0618}
+
+footer{border-top:1px solid var(--line);margin-top:56px;padding-block:28px 44px;color:var(--dim);font-size:13px;text-align:center}
+footer a{color:var(--mut);text-decoration:none}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
@@ -111,82 +119,116 @@ footer a{color:#a79ec2;text-decoration:none}
 <div class="wrap">
 
   <header>
-    <img src="../files/logo1.png" alt="NeuroFlix">
-    <span class="pill">50 minutos gratis &middot; sin tarjeta</span>
+    <a href="/" aria-label="NeuroFlix inicio"><img src="../files/logo-bh2.png" alt="NeuroFlix"></a>
+    <span class="pill">50 min gratis &middot; sin tarjeta</span>
   </header>
 
   <div class="hero">
     <div>
-      <h1>Prueba <em>NeuroFlix</em> gratis por 50 minutos</h1>
-      <p class="lead">Mas de <b>35 herramientas de IA premium</b> en una sola cuenta: escritura, imagen, video, voz y automatizacion. Sin instalar nada raro y sin poner tu tarjeta.</p>
+      <div class="eyebrow">Prueba gratis</div>
+      <h1 class="display">Prueba <em>NeuroFlix</em> gratis 50 minutos</h1>
+      <p class="lead">Más de <b>35 herramientas de IA premium</b> en una sola cuenta: video, imagen, música, voz y texto. Sin poner tu tarjeta.</p>
       <ul class="checks">
-        <li><svg width="17" height="17" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="#79ffbf" stroke-width="1.5"/><path d="M6 10.4l2.6 2.6L14 7.6" stroke="#79ffbf" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Acceso inmediato: tu usuario y tu contrasena aparecen en pantalla al enviar el formulario y te llegan tambien por email.</span></li>
-        <li><svg width="17" height="17" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="#79ffbf" stroke-width="1.5"/><path d="M6 10.4l2.6 2.6L14 7.6" stroke="#79ffbf" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Las mismas herramientas que usan los clientes de pago, sin recortes.</span></li>
-        <li><svg width="17" height="17" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="#79ffbf" stroke-width="1.5"/><path d="M6 10.4l2.6 2.6L14 7.6" stroke="#79ffbf" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>No pedimos tarjeta y no se cobra nada al terminar.</span></li>
+        <li><svg width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" stroke="#46d39a" stroke-width="1.5"/><path d="M6 10.4l2.6 2.6L14 7.6" stroke="#46d39a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Acceso inmediato: tu usuario y tu contraseña aparecen en pantalla y te llegan por email.</span></li>
+        <li><svg width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" stroke="#46d39a" stroke-width="1.5"/><path d="M6 10.4l2.6 2.6L14 7.6" stroke="#46d39a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Las mismas herramientas que usan los clientes de pago, sin recortes.</span></li>
+        <li><svg width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" stroke="#46d39a" stroke-width="1.5"/><path d="M6 10.4l2.6 2.6L14 7.6" stroke="#46d39a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>No pedimos tarjeta y no se cobra nada al terminar.</span></li>
       </ul>
+      <div class="cats" aria-label="Qué puedes crear">
+        <span><i>▶</i>Videos con IA</span>
+        <span><i>◆</i>Imágenes</span>
+        <span><i>♪</i>Música</span>
+        <span><i>◉</i>Voz</span>
+        <span><i>✎</i>Textos</span>
+        <span><i>✂</i>Edición</span>
+      </div>
     </div>
 
     <div class="card" id="empezar">
-      <h2>Activa tu prueba</h2>
-      <p class="note">Llena estos tres datos y tu acceso queda listo en el momento. <b>Tu usuario y tu contrasena te llegan por email</b>, asi que revisa que este bien escrito.</p>
-      <form method="POST" action="/activar">
-        <label for="n">Tu nombre</label>
-        <input id="n" name="nombre" required autocomplete="name" placeholder="Nombre y apellido">
-        <label for="e">Tu email</label>
-        <input id="e" name="email" type="email" required autocomplete="email" placeholder="tucorreo@gmail.com">
-        <p class="fineprint" style="margin:6px 0 0">A este email te enviamos la contrasena de tu prueba. Revisa tambien la carpeta de spam.</p>
-        <label for="t">Tu WhatsApp</label>
-        <input id="t" name="telefono" required autocomplete="tel" placeholder="+52 55 1234 5678">
-        <input type="hidden" name="afiliado" id="afi">
-        <button type="submit">Empezar mi prueba de 50 min</button>
-      </form>
-      <p class="fineprint">Una prueba por persona. Tus datos de acceso aparecen en pantalla y te los enviamos tambien por email.</p>
+      <div class="step dl" id="paso1">
+        <div class="step-h"><span class="num" id="n1">1</span><h2>Primero descarga DICloak</h2></div>
+        <p class="note">NeuroFlix se usa dentro de la app <b>DICloak</b>. Descárgala e instálala <b>antes</b> de activar la prueba, así no pierdes minutos.</p>
+        <a class="btn btn-dl" id="btn-dl" href="https://dicloak.com/download" target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Descargar DICloak
+        </a>
+        <div class="which">
+          <div><b>Windows</b>Elige “Windows (64bit)”. Es el de casi todas las PC.</div>
+          <div><b>Mac</b>“Apple silicon” si tu Mac tiene chip M1 a M4; si no, “Intel”.</div>
+        </div>
+        <p class="dl-ok">✓ Listo. Cuando termine de instalarse, sigue con el paso 2.</p>
+      </div>
+
+      <div class="step">
+        <div class="step-h"><span class="num">2</span><h2>Activa tu prueba</h2></div>
+        <p class="note">Llena tus datos y tu acceso queda listo en el momento. <b>Tu usuario y tu contraseña también te llegan por email</b>, revisa que esté bien escrito.</p>
+        <form method="POST" action="/activar">
+          <label for="n">Tu nombre</label>
+          <input id="n" name="nombre" required autocomplete="name" placeholder="Nombre y apellido">
+          <label for="e">Tu email</label>
+          <input id="e" name="email" type="email" required autocomplete="email" placeholder="tucorreo@gmail.com">
+          <p class="hint">Si no ves el correo, revisa la carpeta de spam o promociones.</p>
+          <label for="t">Tu WhatsApp</label>
+          <input id="t" name="telefono" type="tel" required autocomplete="tel" placeholder="+52 55 1234 5678">
+          <input type="hidden" name="afiliado" id="afi">
+          <button class="btn btn-go" type="submit">Empezar mi prueba de 50 min</button>
+        </form>
+        <p class="fine">Una prueba por persona.</p>
+      </div>
     </div>
   </div>
 
   <section>
-    <h2 class="sec">Mira como entrar en 3 minutos</h2>
-    <p class="sec-sub">Este video te muestra como descargar DICloak, iniciar sesion con tu usuario y contrasena, y abrir las herramientas. Si lo ves antes de activar la prueba, aprovechas los 50 minutos completos.</p>
+    <h2 class="sec-h display">Mira cómo entrar en 3 minutos</h2>
+    <p class="sec-sub">El video te muestra cómo instalar DICloak, iniciar sesión con tu usuario y contraseña, y abrir las herramientas. Míralo antes de activar la prueba para aprovechar los 50 minutos completos.</p>
     <div class="video">
-      <iframe src="https://www.youtube.com/embed/gzebVcIu1ZU" title="Como instalar DICloak y entrar a NeuroFlix" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+      <iframe src="https://www.youtube.com/embed/gzebVcIu1ZU" title="Cómo instalar DICloak y entrar a NeuroFlix" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
     </div>
-
     <ol class="steps">
-      <li><b>Descarga DICloak</b><span>Es la app donde vives NeuroFlix. Disponible para Windows y Mac.</span></li>
-      <li><b>Inicia sesion</b><span>Usa el usuario y la contrasena que te damos al activar la prueba (los ves en pantalla y te llegan por email).</span></li>
-      <li><b>Abre un perfil</b><span>Dentro tienes las mas de 35 herramientas listas para usar.</span></li>
+      <li><span class="num">1</span><b>Descarga e instala DICloak</b><span>Desde <a href="https://dicloak.com/download" target="_blank" rel="noopener">dicloak.com/download</a>, eligiendo la versión de tu computadora.</span></li>
+      <li><span class="num">2</span><b>Inicia sesión</b><span>Con el usuario y la contraseña que te damos al activar la prueba.</span></li>
+      <li><span class="num">3</span><b>Abre un perfil</b><span>Cada perfil es una herramienta lista para usar.</span></li>
     </ol>
   </section>
 
-  <section style="padding-top:10px">
-    <h2 class="sec">Preguntas rapidas</h2>
-    <div class="faq">
+  <section>
+    <h2 class="sec-h display">Preguntas rápidas</h2>
+    <div class="faq" style="margin-top:18px">
       <details open>
-        <summary>Cuanto dura la prueba exactamente</summary>
-        <p>50 minutos desde que activas el formulario. En la pantalla veras un contador con el tiempo que te queda, y te avisamos por correo cuando falten 5 minutos.</p>
+        <summary>¿Cuánto dura la prueba?</summary>
+        <p>50 minutos desde que envías el formulario. En la pantalla verás un contador con el tiempo que te queda, y te avisamos por correo cuando falten 5 minutos.</p>
       </details>
       <details>
-        <summary>Donde recibo la clave para entrar</summary>
-        <p>Al enviar el formulario, tu usuario y tu contrasena aparecen en pantalla y ademas te los enviamos al email que pusiste. Si no te llega en un par de minutos, revisa la carpeta de spam o promociones.</p>
+        <summary>¿Dónde recibo la clave para entrar?</summary>
+        <p>Al enviar el formulario, tu usuario y tu contraseña aparecen en pantalla y además te los enviamos al email que pusiste. Si no te llega en un par de minutos, revisa spam o promociones.</p>
       </details>
       <details>
-        <summary>Necesito poner una tarjeta</summary>
-        <p>No. La prueba no pide datos de pago y no se cobra nada. Al terminar, tu decides si quieres el acceso completo.</p>
+        <summary>¿Qué versión de DICloak descargo?</summary>
+        <p>En Windows, “Windows (64bit)”. En Mac, “macOS (Apple silicon)” si tu Mac tiene chip M1, M2, M3 o M4, y “macOS (Intel)” si es más antigua. Lo ves en el menú Apple → Acerca de esta Mac.</p>
       </details>
       <details>
-        <summary>Que pasa cuando se acaba el tiempo</summary>
-        <p>La cuenta se cierra sola. Te llega un correo con el enlace para activar tu acceso completo si te gusto.</p>
+        <summary>¿Necesito poner una tarjeta?</summary>
+        <p>No. La prueba no pide datos de pago y no se cobra nada. Al terminar, tú decides si quieres el acceso completo.</p>
       </details>
       <details>
-        <summary>Puedo pedir otra prueba despues</summary>
-        <p>La prueba es una por persona, y la validamos por correo y por WhatsApp. Si necesitas mas tiempo para decidir, escribenos y lo vemos.</p>
+        <summary>¿Qué pasa cuando se acaba el tiempo?</summary>
+        <p>La cuenta se cierra sola. Te llega un correo con el enlace para activar tu acceso completo si te gustó.</p>
       </details>
       <details>
-        <summary>Funciona en mi computadora</summary>
-        <p>Si tienes Windows o Mac, si. Se usa dentro de la app DICloak, que descargas gratis desde el video de arriba.</p>
+        <summary>¿Puedo pedir otra prueba después?</summary>
+        <p>La prueba es una por persona y la validamos por correo y por WhatsApp. Si necesitas más tiempo para decidir, escríbenos y lo vemos.</p>
+      </details>
+      <details>
+        <summary>¿Funciona en mi computadora?</summary>
+        <p>Sí, en Windows 10 o más nuevo y en Mac con macOS 11 o más nuevo. No funciona en celular.</p>
       </details>
     </div>
   </section>
+
+  <div class="final">
+    <h2 class="sec-h display">¿Listo para probar?</h2>
+    <p>Descarga DICloak, llena tus datos y en un minuto estás creando con IA.</p>
+    <a class="btn" href="#empezar">Empezar mi prueba gratis</a>
+  </div>
 
   <footer>
     NeuroFlix &middot; Soporte: <a href="mailto:soporte@neuroflix.pro">soporte@neuroflix.pro</a>
@@ -194,13 +236,17 @@ footer a{color:#a79ec2;text-decoration:none}
 
 </div>
 
-
 <script>
 (function(){
   var p = new URLSearchParams(location.search);
   var a = (p.get('a') || p.get('afiliado') || '').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,20);
   try { if (a) localStorage.setItem('nf_afi', a); else a = localStorage.getItem('nf_afi') || ''; } catch(e){}
   if (a) { var el = document.getElementById('afi'); if (el) el.value = a; }
+
+  var b = document.getElementById('btn-dl'), s1 = document.getElementById('paso1'), n1 = document.getElementById('n1');
+  function marcar(){ s1.classList.add('done'); n1.textContent = '✓'; }
+  try { if (localStorage.getItem('nf_dl') === '1') marcar(); } catch(e){}
+  b.addEventListener('click', function(){ marcar(); try { localStorage.setItem('nf_dl','1'); } catch(e){} });
 })();
 </script>
 </body>
